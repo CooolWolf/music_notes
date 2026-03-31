@@ -1,6 +1,7 @@
 import 'package:meta/meta.dart' show immutable;
 import 'package:music_notes/utils.dart';
 
+import '../interval/interval.dart';
 import '../notation/notation_system.dart';
 import '../note/accidental.dart';
 import '../note/note.dart';
@@ -59,7 +60,7 @@ final class Key implements Comparable<Key> {
   /// Note.b.flat.major.relative == Note.g.minor
   /// ```
   Key get relative =>
-      Key(note.transposeBy(.m3.withDescending(mode == .major)), mode.parallel);
+      Key(note.transposeBy(Interval.m3.withDescending(mode == TonalMode.major)), mode.parallel);
 
   /// The [TonalMode.major] or [TonalMode.minor] parallel [Key] of this [Key].
   ///
@@ -80,7 +81,7 @@ final class Key implements Comparable<Key> {
   /// Note.a.major.signature == .fromDistance(3)
   /// Note.g.flat.major.signature == .fromDistance(-6)
   /// ```
-  KeySignature get signature => .fromDistance(
+  KeySignature get signature => KeySignature.fromDistance(
     KeySignature.empty.keys[mode]!.note.fifthsDistanceWith(note),
   );
 
@@ -204,8 +205,8 @@ final class GermanKeyNotation extends StringNotationSystem<Key> {
     final note = noteNotation.format(key.note);
     final mode = tonalModeNotation.format(key.mode);
     final casedNote = switch (key.mode) {
-      .major => note,
-      .minor => note.toLowerCase(),
+      TonalMode.major => note,
+      TonalMode.minor => note.toLowerCase(),
     };
 
     return '$casedNote-$mode';

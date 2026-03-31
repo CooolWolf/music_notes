@@ -6,6 +6,7 @@ import '../harmony/chord_pattern.dart';
 import '../interval/interval.dart';
 import '../key/key.dart';
 import '../key/key_signature.dart';
+import '../key/mode.dart';
 import '../notation/notation_system.dart';
 import '../respellable.dart';
 import '../scalable.dart';
@@ -34,28 +35,28 @@ final class Note extends Scalable<Note>
   final Accidental accidental;
 
   /// Creates a new [Note] from [noteName] and [accidental].
-  const Note(this.noteName, [this.accidental = .natural]);
+  const Note(this.noteName, [this.accidental = Accidental.natural]);
 
   /// Note C.
-  static const c = Note(.c);
+  static const c = Note(NoteName.c);
 
   /// Note D.
-  static const d = Note(.d);
+  static const d = Note(NoteName.d);
 
   /// Note E.
-  static const e = Note(.e);
+  static const e = Note(NoteName.e);
 
   /// Note F.
-  static const f = Note(.f);
+  static const f = Note(NoteName.f);
 
   /// Note G.
-  static const g = Note(.g);
+  static const g = Note(NoteName.g);
 
   /// Note A.
-  static const a = Note(.a);
+  static const a = Note(NoteName.a);
 
   /// Note B.
-  static const b = Note(.b);
+  static const b = Note(NoteName.b);
 
   /// The chain of [StringParser]s used to parse a [Note].
   static const parsers = [
@@ -162,7 +163,7 @@ final class Note extends Scalable<Note>
   /// Note.c.major == const Key(.c, .major)
   /// Note.e.flat.major == Key(.e.flat, .major)
   /// ```
-  Key get major => Key(this, .major);
+  Key get major => Key(this, TonalMode.major);
 
   /// The [TonalMode.minor] [Key] from this [Note].
   ///
@@ -171,7 +172,7 @@ final class Note extends Scalable<Note>
   /// Note.d.minor == const Key(.d, .minor)
   /// Note.g.sharp.minor == Key(.g.sharp, .minor)
   /// ```
-  Key get minor => Key(this, .minor);
+  Key get minor => Key(this, TonalMode.minor);
 
   /// The [ChordPattern.diminishedTriad] on this [Note].
   ///
@@ -240,7 +241,7 @@ final class Note extends Scalable<Note>
   /// ```
   @override
   Note respellByOrdinalDistance(int distance) =>
-      respellByNoteName(.fromOrdinal(noteName.ordinal + distance));
+      respellByNoteName(NoteName.fromOrdinal(noteName.ordinal + distance));
 
   /// This [Note] respelled upwards while keeping the same number of
   /// [semitones].
@@ -394,7 +395,7 @@ final class Note extends Scalable<Note>
   /// Note.d.interval(Note.a.flat) == Interval.d5
   /// ```
   @override
-  Interval interval(Note other) => .fromSizeAndSemitones(
+  Interval interval(Note other) => Interval.fromSizeAndSemitones(
     noteName.intervalSize(other.noteName),
     difference(other) % chromaticDivisions,
   );
@@ -554,7 +555,7 @@ final class GermanNoteNotation extends NoteNotation {
       case 'b' when accidental.isSharp:
         throw FormatException('Invalid Note', match);
       case 'b':
-        return Note(.b, accidental - 1);
+        return Note(NoteName.b, accidental - 1);
       case 'h' when accidental.isFlat:
         throw FormatException('Invalid Note', match);
       case 'a' || 'e':
@@ -570,9 +571,9 @@ final class GermanNoteNotation extends NoteNotation {
 
   @override
   String format(Note note) => switch (note) {
-    Note(noteName: .b, accidental: .flat) => 'B',
+    Note(noteName: NoteName.b, accidental: Accidental.flat) => 'B',
 
-    Note(noteName: .a || .e, :final accidental) && Note(:final noteName)
+    Note(noteName: NoteName.a || NoteName.e, :final accidental) && Note(:final noteName)
         when accidental.isFlat =>
       noteNameNotation.format(noteName) +
           accidentalNotation.format(accidental).substring(1),

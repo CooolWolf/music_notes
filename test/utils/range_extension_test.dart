@@ -23,45 +23,45 @@ void main() {
         expect(const (from: Note.c, to: Note.c).explode(), const <Note>[]);
         expect((from: Note.c, to: Note.d.flat).explode(), const [Note.c]);
         expect(const (from: Note.c, to: Note.b).explode(), <Note>[
-          .c,
-          .d.flat,
-          .d,
-          .e.flat,
-          .e,
-          .f,
-          .g.flat,
-          .g,
-          .a.flat,
-          .a,
-          .b.flat,
+          Note.c,
+          Note.d.flat,
+          Note.d,
+          Note.e.flat,
+          Note.e,
+          Note.f,
+          Note.g.flat,
+          Note.g,
+          Note.a.flat,
+          Note.a,
+          Note.b.flat,
         ]);
         expect(
           (from: Note.e, to: Note.e.flat).explode(
             nextValue: (note) => note.transposeBy(Interval.A1).respelledSimple,
           ),
           <Note>[
-            .e,
-            .f,
-            .f.sharp,
-            .g,
-            .g.sharp,
-            .a,
-            .a.sharp,
-            .b,
-            .c,
-            .c.sharp,
-            .d,
+            Note.e,
+            Note.f,
+            Note.f.sharp,
+            Note.g,
+            Note.g.sharp,
+            Note.a,
+            Note.a.sharp,
+            Note.b,
+            Note.c,
+            Note.c.sharp,
+            Note.d,
           ],
         );
         expect((from: Note.b, to: Note.c.sharp).explode(), const <Note>[
-          .b,
-          .c,
+          Note.b,
+          Note.c,
         ]);
         expect(
           const (from: Note.c, to: Note.b).explode(
             nextValue: (note) => note.transposeBy(Interval.M2).respelledSimple,
           ),
-          <Note>[.c, .d, .e, .f.sharp, .g.sharp, .a.sharp],
+          <Note>[Note.c, Note.d, Note.e, Note.f.sharp, Note.g.sharp, Note.a.sharp],
         );
 
         expect((from: Note.c.inOctave(3), to: Note.g.inOctave(5)).explode(), [
@@ -105,7 +105,7 @@ void main() {
             from: Note.c,
             to: Note.a,
           ).explode(nextValue: (note) => note.transposeBy(Interval.P4)),
-          const <Note>[.c, .f],
+          const <Note>[Note.c, Note.f],
         );
         expect(
           skip:

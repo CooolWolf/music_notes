@@ -117,8 +117,8 @@ final class PitchClass extends Scalable<PitchClass>
       }, Note.compareByClosestDistance);
     }
 
-    final aboveNote = Note(.fromSemitones(semitones - 1)!, .sharp);
-    final belowNote = Note(.fromSemitones(semitones + 1)!, .flat);
+    final aboveNote = Note(NoteName.fromSemitones(semitones - 1)!, Accidental.sharp);
+    final belowNote = Note(NoteName.fromSemitones(semitones + 1)!, Accidental.flat);
 
     return SplayTreeSet<Note>.of({
       aboveNote,
@@ -358,7 +358,7 @@ final class IntegerPitchClassNotation extends StringNotationSystem<PitchClass> {
       PitchClass(switch (match.namedGroup('pitchClass')!) {
         't' => 10,
         'e' => 11,
-        final semitones => .parse(semitones),
+        final semitones => int.parse(semitones),
       });
 
   @override

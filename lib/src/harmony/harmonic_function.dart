@@ -2,6 +2,7 @@ import 'package:collection/collection.dart'
     show ListEquality, UnmodifiableListView;
 import 'package:meta/meta.dart' show immutable;
 
+import '../interval/quality.dart';
 import '../scale/scale.dart';
 import '../scale/scale_degree.dart';
 
@@ -22,28 +23,28 @@ class HarmonicFunction {
   const HarmonicFunction(this._scaleDegrees);
 
   /// A I (tonic) degree [HarmonicFunction].
-  static const i = HarmonicFunction([.i]);
+  static const i = HarmonicFunction([ScaleDegree.i]);
 
   /// A II degree [HarmonicFunction].
-  static const ii = HarmonicFunction([.ii]);
+  static const ii = HarmonicFunction([ScaleDegree.ii]);
 
   /// A neapolitan sixth [HarmonicFunction].
-  static const neapolitanSixth = HarmonicFunction([.neapolitanSixth]);
+  static const neapolitanSixth = HarmonicFunction([ScaleDegree.neapolitanSixth]);
 
   /// A III degree [HarmonicFunction].
-  static const iii = HarmonicFunction([.iii]);
+  static const iii = HarmonicFunction([ScaleDegree.iii]);
 
   /// A IV degree [HarmonicFunction].
-  static const iv = HarmonicFunction([.iv]);
+  static const iv = HarmonicFunction([ScaleDegree.iv]);
 
   /// A dominant V degree [HarmonicFunction].
-  static const dominantV = HarmonicFunction([ScaleDegree(5, quality: .major)]);
+  static const dominantV = HarmonicFunction([ScaleDegree(5, quality: ImperfectQuality.major)]);
 
   /// A VI degree [HarmonicFunction].
-  static const vi = HarmonicFunction([.vi]);
+  static const vi = HarmonicFunction([ScaleDegree.vi]);
 
   /// A VII degree [HarmonicFunction].
-  static const vii = HarmonicFunction([.vii]);
+  static const vii = HarmonicFunction([ScaleDegree.vii]);
 
   /// The string representation of this [HarmonicFunction].
   ///

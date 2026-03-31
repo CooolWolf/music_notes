@@ -112,7 +112,7 @@ extension type const Size._(int size) implements int {
         ?.key;
     if (matchingSize == null) return null;
 
-    return ._scaleToSemitones(matchingSize, semitones);
+    return Size._scaleToSemitones(matchingSize, semitones);
   }
 
   /// The [Size] that is nearest, truncating towards zero, to the given
@@ -124,7 +124,7 @@ extension type const Size._(int size) implements int {
       (entry) => (normalizedSemitones - entry.value).abs(),
     )!;
 
-    return ._scaleToSemitones(closest, semitones);
+    return Size._scaleToSemitones(closest, semitones);
   }
 
   /// The number of semitones of this [Size] as in [_sizeToSemitones].
@@ -155,7 +155,7 @@ extension type const Size._(int size) implements int {
   /// (-Size.seventh).diminished == -Interval.d7
   /// ```
   Interval get diminished =>
-      isPerfect ? .perfect(this, .diminished) : .imperfect(this, .diminished);
+      isPerfect ? Interval.perfect(this, PerfectQuality.diminished) : Interval.imperfect(this, ImperfectQuality.diminished);
 
   /// The [PerfectQuality.augmented] or [ImperfectQuality.augmented] interval
   /// from this [Size].
@@ -167,7 +167,7 @@ extension type const Size._(int size) implements int {
   /// (-Size.sixth).augmented == -Interval.A6
   /// ```
   Interval get augmented =>
-      isPerfect ? .perfect(this, .augmented) : .imperfect(this, .augmented);
+      isPerfect ? Interval.perfect(this, PerfectQuality.augmented) : Interval.imperfect(this, ImperfectQuality.augmented);
 
   static int _inversion(Size size) {
     final diff = 9 - size.simple.size.abs();
@@ -316,7 +316,7 @@ extension type const PerfectSize._(int size) implements Size {
   /// Size.fourth.perfect == .P4
   /// (-Size.fifth).perfect == -Interval.P5
   /// ```
-  Interval get perfect => .perfect(this);
+  Interval get perfect => Interval.perfect(this);
 
   @redeclare
   PerfectSize get inversion => PerfectSize(Size._inversion(this));
@@ -353,7 +353,7 @@ extension type const ImperfectSize._(int size) implements Size {
   /// Size.sixth.major == .M6
   /// (-Size.ninth).major == -Interval.M9
   /// ```
-  Interval get major => .imperfect(this, .major);
+  Interval get major => Interval.imperfect(this, ImperfectQuality.major);
 
   /// The [ImperfectQuality.minor] interval from this [ImperfectSize].
   ///
@@ -363,7 +363,7 @@ extension type const ImperfectSize._(int size) implements Size {
   /// Size.seventh.minor == .m7
   /// (-Size.sixth).minor == -Interval.m6
   /// ```
-  Interval get minor => .imperfect(this, .minor);
+  Interval get minor => Interval.imperfect(this, ImperfectQuality.minor);
 
   @redeclare
   ImperfectSize get inversion => ImperfectSize(Size._inversion(this));
@@ -393,7 +393,7 @@ final class SizeNotation extends StringNotationSystem<Size> {
   RegExp get regExp => _regExp;
 
   @override
-  Size parseMatch(RegExpMatch match) => Size(.parse(match.namedGroup('size')!));
+  Size parseMatch(RegExpMatch match) => Size(int.parse(match.namedGroup('size')!));
 
   @override
   String format(Size size) => '$size';

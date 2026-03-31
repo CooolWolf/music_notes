@@ -17,16 +17,16 @@ void main() {
   group('ScalableIterable', () {
     group('.intervalSteps', () {
       test('returns the Interval steps of this ScalableIterable', () {
-        expect(<Note>[.c, .d, .e, .f.sharp].intervalSteps, const <Interval>[
-          .M2,
-          .M2,
-          .M2,
+        expect(<Note>[Note.c, Note.d, Note.e, Note.f.sharp].intervalSteps, const <Interval>[
+          Interval.M2,
+          Interval.M2,
+          Interval.M2,
         ]);
 
-        expect(<Note>[.b, .a, .g, .f].intervalSteps, const <Interval>[
-          .m7,
-          .m7,
-          .m7,
+        expect(<Note>[Note.b, Note.a, Note.g, Note.f].intervalSteps, const <Interval>[
+          Interval.m7,
+          Interval.m7,
+          Interval.m7,
         ]);
       });
     });
@@ -36,13 +36,13 @@ void main() {
         'returns the descending Interval steps of this ScalableIterable',
         () {
           expect(
-            <Note>[.b, .a, .g, .f].descendingIntervalSteps,
-            const <Interval>[.M2, .M2, .M2],
+            <Note>[Note.b, Note.a, Note.g, Note.f].descendingIntervalSteps,
+            const <Interval>[Interval.M2, Interval.M2, Interval.M2],
           );
 
           expect(
-            <Note>[.c, .d, .e, .f.sharp].descendingIntervalSteps,
-            const <Interval>[.m7, .m7, .m7],
+            <Note>[Note.c, Note.d, Note.e, Note.f.sharp].descendingIntervalSteps,
+            const <Interval>[Interval.m7, Interval.m7, Interval.m7],
           );
         },
       );
@@ -50,24 +50,24 @@ void main() {
 
     group('.closestSteps', () {
       test('returns the closest Interval steps of this ScalableIterable', () {
-        expect(<Note>[.c, .d, .e, .f.sharp].closestSteps, const <Interval>[
-          .M2,
-          .M2,
-          .M2,
+        expect(<Note>[Note.c, Note.d, Note.e, Note.f.sharp].closestSteps, const <Interval>[
+          Interval.M2,
+          Interval.M2,
+          Interval.M2,
         ]);
 
-        expect(<Note>[.b, .a, .g, .f].closestSteps, const <Interval>[
-          .M2,
-          .M2,
-          .M2,
+        expect(<Note>[Note.b, Note.a, Note.g, Note.f].closestSteps, const <Interval>[
+          Interval.M2,
+          Interval.M2,
+          Interval.M2,
         ]);
       });
     });
 
     group('.isStepwise', () {
       test('returns whether this Iterable is entirely in stepwise motion', () {
-        expect(<Note>[.c, .d, .e, .f.sharp].isStepwise, isTrue);
-        expect(<Note>[.g, .a, .g, .f.sharp, .e.flat].isStepwise, isTrue);
+        expect(<Note>[Note.c, Note.d, Note.e, Note.f.sharp].isStepwise, isTrue);
+        expect(<Note>[Note.g, Note.a, Note.g, Note.f.sharp, Note.e.flat].isStepwise, isTrue);
         expect(
           [
             Note.c.inOctave(4),
@@ -87,7 +87,7 @@ void main() {
           ].isStepwise,
           isFalse,
         );
-        expect(const <Note>[.c, .e, .g, .a].isStepwise, isFalse);
+        expect(const <Note>[Note.c, Note.e, Note.g, Note.a].isStepwise, isFalse);
       });
     });
 
@@ -97,11 +97,11 @@ void main() {
         expect({PitchClass.cSharp}.inversion.toList(), const [
           PitchClass.cSharp,
         ]);
-        expect(<Note>{.d, .f.sharp, .e, .g}.inversion.toList(), <Note>[
-          .d,
-          .b.flat,
-          .c,
-          .a,
+        expect(<Note>{Note.d, Note.f.sharp, Note.e, Note.g}.inversion.toList(), <Note>[
+          Note.d,
+          Note.b.flat,
+          Note.c,
+          Note.a,
         ]);
         expect(
           {
@@ -118,8 +118,8 @@ void main() {
           ],
         );
         expect(
-          <PitchClass>{.c, .dSharp, .b, .g}.inversion.toList(),
-          <PitchClass>[.c, .a, .cSharp, .f],
+          <PitchClass>{PitchClass.c, PitchClass.dSharp, PitchClass.b, PitchClass.g}.inversion.toList(),
+          <PitchClass>[PitchClass.c, PitchClass.a, PitchClass.cSharp, PitchClass.f],
         );
       });
     });
@@ -130,11 +130,11 @@ void main() {
         expect({PitchClass.fSharp}.retrograde.toList(), const [
           PitchClass.fSharp,
         ]);
-        expect(<Note>{.c, .d.sharp, .d, .g}.retrograde.toList(), <Note>[
-          .g,
-          .d,
-          .d.sharp,
-          .c,
+        expect(<Note>{Note.c, Note.d.sharp, Note.d, Note.g}.retrograde.toList(), <Note>[
+          Note.g,
+          Note.d,
+          Note.d.sharp,
+          Note.c,
         ]);
         expect(
           {
@@ -151,8 +151,8 @@ void main() {
           ],
         );
         expect(
-          <PitchClass>{.c, .dSharp, .d, .g}.retrograde.toList(),
-          const <PitchClass>[.g, .d, .dSharp, .c],
+          <PitchClass>{PitchClass.c, PitchClass.dSharp, PitchClass.d, PitchClass.g}.retrograde.toList(),
+          const <PitchClass>[PitchClass.g, PitchClass.d, PitchClass.dSharp, PitchClass.c],
         );
       });
     });
@@ -166,27 +166,27 @@ void main() {
         expect({PitchClass.g}.numericRepresentation().toList(), const [0]);
         expect(
           <PitchClass>{
-            .b,
-            .aSharp,
-            .g,
-            .d,
-          }.numericRepresentation(reference: .g).toList(),
+            PitchClass.b,
+            PitchClass.aSharp,
+            PitchClass.g,
+            PitchClass.d,
+          }.numericRepresentation(reference: PitchClass.g).toList(),
           const [4, 3, 0, 7],
         );
         expect(
           <PitchClass>{
-            .b,
-            .aSharp,
-            .d,
-            .dSharp,
-            .g,
-            .fSharp,
-            .gSharp,
-            .e,
-            .f,
-            .c,
-            .cSharp,
-            .a,
+            PitchClass.b,
+            PitchClass.aSharp,
+            PitchClass.d,
+            PitchClass.dSharp,
+            PitchClass.g,
+            PitchClass.fSharp,
+            PitchClass.gSharp,
+            PitchClass.e,
+            PitchClass.f,
+            PitchClass.c,
+            PitchClass.cSharp,
+            PitchClass.a,
           }.numericRepresentation().toList(),
           const [0, 11, 3, 4, 8, 7, 9, 5, 6, 1, 2, 10],
         );
@@ -203,40 +203,40 @@ void main() {
           );
           expect({PitchClass.g}.deltaNumericRepresentation.toList(), const [0]);
           expect(
-            <PitchClass>{.g, .a}.deltaNumericRepresentation.toList(),
+            <PitchClass>{PitchClass.g, PitchClass.a}.deltaNumericRepresentation.toList(),
             const [0, 2],
           );
           expect(
             <Note>{
-              .b,
-              .b.flat,
-              .d,
-              .d.sharp,
-              .g,
-              .f.sharp,
-              .a.flat,
-              .f.flat,
-              .f,
-              .b.sharp,
-              .d.flat,
-              .b.flat.flat,
+              Note.b,
+              Note.b.flat,
+              Note.d,
+              Note.d.sharp,
+              Note.g,
+              Note.f.sharp,
+              Note.a.flat,
+              Note.f.flat,
+              Note.f,
+              Note.b.sharp,
+              Note.d.flat,
+              Note.b.flat.flat,
             }.deltaNumericRepresentation.toList(),
             const [0, -1, 4, 1, 4, -1, 2, -4, 1, -5, 1, -4],
           );
           expect(
             <PitchClass>{
-              .b,
-              .aSharp,
-              .d,
-              .dSharp,
-              .g,
-              .fSharp,
-              .gSharp,
-              .e,
-              .f,
-              .c,
-              .cSharp,
-              .a,
+              PitchClass.b,
+              PitchClass.aSharp,
+              PitchClass.d,
+              PitchClass.dSharp,
+              PitchClass.g,
+              PitchClass.fSharp,
+              PitchClass.gSharp,
+              PitchClass.e,
+              PitchClass.f,
+              PitchClass.c,
+              PitchClass.cSharp,
+              PitchClass.a,
             }.deltaNumericRepresentation.toList(),
             const [0, -1, 4, 1, 4, -1, 2, -4, 1, -5, 1, -4],
           );

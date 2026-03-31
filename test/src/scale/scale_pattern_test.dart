@@ -21,16 +21,16 @@ void main() {
     group('.fromChordPattern()', () {
       test('creates a new ScalePattern from the given ChordPattern', () {
         expect(
-          ScalePattern.fromChordPattern(.augmentedTriad),
+          ScalePattern.fromChordPattern(ChordPattern.augmentedTriad),
           ScalePattern.lydianAugmented,
         );
-        expect(ScalePattern.fromChordPattern(.majorTriad), ScalePattern.major);
+        expect(ScalePattern.fromChordPattern(ChordPattern.majorTriad), ScalePattern.major);
         expect(
-          ScalePattern.fromChordPattern(.minorTriad),
+          ScalePattern.fromChordPattern(ChordPattern.minorTriad),
           ScalePattern.naturalMinor,
         );
         expect(
-          ScalePattern.fromChordPattern(.diminishedTriad),
+          ScalePattern.fromChordPattern(ChordPattern.diminishedTriad),
           ScalePattern.locrian,
         );
       });
@@ -88,14 +88,14 @@ void main() {
         expect(
           ScalePattern.major.on(Note.a.flat),
           Scale<Note>([
-            .a.flat,
-            .b.flat,
-            .c,
-            .d.flat,
-            .e.flat,
-            .f,
-            .g,
-            .a.flat,
+            Note.a.flat,
+            Note.b.flat,
+            Note.c,
+            Note.d.flat,
+            Note.e.flat,
+            Note.f,
+            Note.g,
+            Note.a.flat,
           ]),
         );
         expect(
@@ -113,7 +113,7 @@ void main() {
         );
         expect(
           ScalePattern.major.on(Note.c),
-          const Scale<Note>([.c, .d, .e, .f, .g, .a, .b, .c]),
+          const Scale<Note>([Note.c, Note.d, Note.e, Note.f, Note.g, Note.a, Note.b, Note.c]),
         );
         expect(
           ScalePattern.major.on(Note.d.inOctave(2)),
@@ -146,7 +146,7 @@ void main() {
         );
         expect(
           ScalePattern.naturalMinor.on(Note.d),
-          Scale<Note>([.d, .e, .f, .g, .a, .b.flat, .c, .d]),
+          Scale<Note>([Note.d, Note.e, Note.f, Note.g, Note.a, Note.b.flat, Note.c, Note.d]),
         );
       });
 
@@ -166,7 +166,7 @@ void main() {
         );
         expect(
           ScalePattern.harmonicMinor.on(Note.d),
-          Scale<Note>([.d, .e, .f, .g, .a, .b.flat, .c.sharp, .d]),
+          Scale<Note>([Note.d, Note.e, Note.f, Note.g, Note.a, Note.b.flat, Note.c.sharp, Note.d]),
         );
       });
 
@@ -174,8 +174,8 @@ void main() {
         expect(
           ScalePattern.melodicMinor.on(Note.d),
           Scale(
-            <Note>[.d, .e, .f, .g, .a, .b, .c.sharp, .d],
-            <Note>[.d, .c, .b.flat, .a, .g, .f, .e, .d],
+            <Note>[Note.d, Note.e, Note.f, Note.g, Note.a, Note.b, Note.c.sharp, Note.d],
+            <Note>[Note.d, Note.c, Note.b.flat, Note.a, Note.g, Note.f, Note.e, Note.d],
           ),
         );
         expect(
@@ -208,22 +208,22 @@ void main() {
       test('returns the whole-tone Scale on Note', () {
         expect(
           ScalePattern.wholeTone.on(PitchClass.c),
-          const Scale<PitchClass>([.c, .d, .e, .fSharp, .gSharp, .aSharp, .c]),
+          const Scale<PitchClass>([PitchClass.c, PitchClass.d, PitchClass.e, PitchClass.fSharp, PitchClass.gSharp, PitchClass.aSharp, PitchClass.c]),
         );
         expect(
           ScalePattern.wholeTone.on(Note.d.flat),
-          Scale<Note>([.d.flat, .e.flat, .f, .g, .a, .b, .d.flat]),
+          Scale<Note>([Note.d.flat, Note.e.flat, Note.f, Note.g, Note.a, Note.b, Note.d.flat]),
         );
         expect(
           ScalePattern.wholeTone.on(Note.c.sharp),
           Scale<Note>([
-            .c.sharp,
-            .d.sharp,
-            .e.sharp,
-            .f.sharp.sharp,
-            .g.sharp.sharp,
-            .a.sharp.sharp,
-            .c.sharp,
+            Note.c.sharp,
+            Note.d.sharp,
+            Note.e.sharp,
+            Note.f.sharp.sharp,
+            Note.g.sharp.sharp,
+            Note.a.sharp.sharp,
+            Note.c.sharp,
           ]),
         );
       });
@@ -232,55 +232,55 @@ void main() {
         expect(
           ScalePattern.chromatic.on(Note.c),
           Scale<Note>([
-            .c,
-            .c.sharp,
-            .d,
-            .d.sharp,
-            .e,
-            .f,
-            .f.sharp,
-            .g,
-            .g.sharp,
-            .a,
-            .a.sharp,
-            .b,
-            .c,
+            Note.c,
+            Note.c.sharp,
+            Note.d,
+            Note.d.sharp,
+            Note.e,
+            Note.f,
+            Note.f.sharp,
+            Note.g,
+            Note.g.sharp,
+            Note.a,
+            Note.a.sharp,
+            Note.b,
+            Note.c,
           ]),
         );
         expect(
           ScalePattern.chromatic.on(PitchClass.cSharp),
           const Scale<PitchClass>([
-            .cSharp,
-            .d,
-            .dSharp,
-            .e,
-            .f,
-            .fSharp,
-            .g,
-            .gSharp,
-            .a,
-            .aSharp,
-            .b,
-            .c,
-            .cSharp,
+            PitchClass.cSharp,
+            PitchClass.d,
+            PitchClass.dSharp,
+            PitchClass.e,
+            PitchClass.f,
+            PitchClass.fSharp,
+            PitchClass.g,
+            PitchClass.gSharp,
+            PitchClass.a,
+            PitchClass.aSharp,
+            PitchClass.b,
+            PitchClass.c,
+            PitchClass.cSharp,
           ]),
         );
         expect(
           ScalePattern.chromatic.on(Note.d.flat),
           Scale<Note>([
-            .d.flat,
-            .d,
-            .e.flat,
-            .e,
-            .f,
-            .g.flat,
-            .g,
-            .a.flat,
-            .a,
-            .b.flat,
-            .b,
-            .c,
-            .d.flat,
+            Note.d.flat,
+            Note.d,
+            Note.e.flat,
+            Note.e,
+            Note.f,
+            Note.g.flat,
+            Note.g,
+            Note.a.flat,
+            Note.a,
+            Note.b.flat,
+            Note.b,
+            Note.c,
+            Note.d.flat,
           ]),
         );
       });
@@ -288,28 +288,28 @@ void main() {
       test('returns the major pentatonic Scale on Note', () {
         expect(
           ScalePattern.majorPentatonic.on(Note.c),
-          const Scale<Note>([.c, .d, .e, .g, .a, .c]),
+          const Scale<Note>([Note.c, Note.d, Note.e, Note.g, Note.a, Note.c]),
         );
         expect(
           ScalePattern.majorPentatonic.on(Note.f.sharp),
           Scale<Note>([
-            .f.sharp,
-            .g.sharp,
-            .a.sharp,
-            .c.sharp,
-            .d.sharp,
-            .f.sharp,
+            Note.f.sharp,
+            Note.g.sharp,
+            Note.a.sharp,
+            Note.c.sharp,
+            Note.d.sharp,
+            Note.f.sharp,
           ]),
         );
         expect(
           ScalePattern.majorPentatonic.on(PitchClass.fSharp),
           const Scale<PitchClass>([
-            .fSharp,
-            .gSharp,
-            .aSharp,
-            .cSharp,
-            .dSharp,
-            .fSharp,
+            PitchClass.fSharp,
+            PitchClass.gSharp,
+            PitchClass.aSharp,
+            PitchClass.cSharp,
+            PitchClass.dSharp,
+            PitchClass.fSharp,
           ]),
         );
       });
@@ -317,30 +317,30 @@ void main() {
       test('returns the minor pentatonic Scale on Note', () {
         expect(
           ScalePattern.minorPentatonic.on(Note.a),
-          const Scale<Note>([.a, .c, .d, .e, .g, .a]),
+          const Scale<Note>([Note.a, Note.c, Note.d, Note.e, Note.g, Note.a]),
         );
         expect(
           ScalePattern.minorPentatonic.on(Note.g),
-          Scale<Note>([.g, .b.flat, .c, .d, .f, .g]),
+          Scale<Note>([Note.g, Note.b.flat, Note.c, Note.d, Note.f, Note.g]),
         );
       });
 
       test('returns the double harmonic major Scale on Note', () {
         expect(
           ScalePattern.doubleHarmonicMajor.on(Note.c),
-          Scale<Note>([.c, .d.flat, .e, .f, .g, .a.flat, .b, .c]),
+          Scale<Note>([Note.c, Note.d.flat, Note.e, Note.f, Note.g, Note.a.flat, Note.b, Note.c]),
         );
         expect(
           ScalePattern.doubleHarmonicMajor.on(Note.f.sharp),
           Scale<Note>([
-            .f.sharp,
-            .g,
-            .a.sharp,
-            .b,
-            .c.sharp,
-            .d,
-            .e.sharp,
-            .f.sharp,
+            Note.f.sharp,
+            Note.g,
+            Note.a.sharp,
+            Note.b,
+            Note.c.sharp,
+            Note.d,
+            Note.e.sharp,
+            Note.f.sharp,
           ]),
         );
       });
@@ -359,8 +359,8 @@ void main() {
         expect(
           ScalePattern.melodicMinor.mirrored,
           const ScalePattern(
-            [.M2, .M2, .m2, .M2, .M2, .m2, .M2],
-            [.M2, .m2, .M2, .M2, .M2, .M2, .m2],
+            [Interval.M2, Interval.M2, Interval.m2, Interval.M2, Interval.M2, Interval.m2, Interval.M2],
+            [Interval.M2, Interval.m2, Interval.M2, Interval.M2, Interval.M2, Interval.M2, Interval.m2],
           ),
         );
       });
@@ -371,43 +371,43 @@ void main() {
         'returns the ChordPattern for each scale degree of this ScalePattern',
         () {
           expect(ScalePattern.major.degreePatterns, const <ChordPattern>[
-            .majorTriad,
-            .minorTriad,
-            .minorTriad,
-            .majorTriad,
-            .majorTriad,
-            .minorTriad,
-            .diminishedTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.diminishedTriad,
           ]);
           expect(ScalePattern.naturalMinor.degreePatterns, const <ChordPattern>[
-            .minorTriad,
-            .diminishedTriad,
-            .majorTriad,
-            .minorTriad,
-            .minorTriad,
-            .majorTriad,
-            .majorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.diminishedTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.majorTriad,
           ]);
           expect(
             ScalePattern.harmonicMinor.degreePatterns,
             const <ChordPattern>[
-              .minorTriad,
-              .diminishedTriad,
-              .augmentedTriad,
-              .minorTriad,
-              .majorTriad,
-              .majorTriad,
-              .diminishedTriad,
+              ChordPattern.minorTriad,
+              ChordPattern.diminishedTriad,
+              ChordPattern.augmentedTriad,
+              ChordPattern.minorTriad,
+              ChordPattern.majorTriad,
+              ChordPattern.majorTriad,
+              ChordPattern.diminishedTriad,
             ],
           );
           expect(ScalePattern.melodicMinor.degreePatterns, const <ChordPattern>[
-            .minorTriad,
-            .minorTriad,
-            .augmentedTriad,
-            .majorTriad,
-            .majorTriad,
-            .diminishedTriad,
-            .diminishedTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.minorTriad,
+            ChordPattern.augmentedTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.majorTriad,
+            ChordPattern.diminishedTriad,
+            ChordPattern.diminishedTriad,
           ]);
         },
       );
@@ -417,68 +417,68 @@ void main() {
       test(
         'returns the ChordPattern for the ScaleDegree of this ScalePattern',
         () {
-          expect(ScalePattern.major.degreePattern(.i), ChordPattern.majorTriad);
+          expect(ScalePattern.major.degreePattern(ScaleDegree.i), ChordPattern.majorTriad);
           expect(
-            ScalePattern.major.degreePattern(.neapolitanSixth),
+            ScalePattern.major.degreePattern(ScaleDegree.neapolitanSixth),
             ChordPattern.majorTriad,
           );
           expect(
-            ScalePattern.major.degreePattern(.iv.minor),
+            ScalePattern.major.degreePattern(ScaleDegree.iv.minor),
             ChordPattern.minorTriad,
           );
           expect(
-            ScalePattern.major.degreePattern(.vi),
+            ScalePattern.major.degreePattern(ScaleDegree.vi),
             ChordPattern.minorTriad,
           );
           expect(
-            ScalePattern.major.degreePattern(.vii),
+            ScalePattern.major.degreePattern(ScaleDegree.vii),
             ChordPattern.diminishedTriad,
           );
 
           expect(
-            ScalePattern.naturalMinor.degreePattern(.i),
+            ScalePattern.naturalMinor.degreePattern(ScaleDegree.i),
             ChordPattern.minorTriad,
           );
           expect(
-            ScalePattern.naturalMinor.degreePattern(.ii),
+            ScalePattern.naturalMinor.degreePattern(ScaleDegree.ii),
             ChordPattern.diminishedTriad,
           );
           expect(
-            ScalePattern.naturalMinor.degreePattern(.v),
+            ScalePattern.naturalMinor.degreePattern(ScaleDegree.v),
             ChordPattern.minorTriad,
           );
           expect(
-            ScalePattern.naturalMinor.degreePattern(.v.major),
+            ScalePattern.naturalMinor.degreePattern(ScaleDegree.v.major),
             ChordPattern.majorTriad,
           );
           expect(
-            ScalePattern.naturalMinor.degreePattern(.vii),
+            ScalePattern.naturalMinor.degreePattern(ScaleDegree.vii),
             ChordPattern.majorTriad,
           );
 
           expect(
-            ScalePattern.harmonicMinor.degreePattern(.ii),
+            ScalePattern.harmonicMinor.degreePattern(ScaleDegree.ii),
             ChordPattern.diminishedTriad,
           );
           expect(
-            ScalePattern.harmonicMinor.degreePattern(.iii),
+            ScalePattern.harmonicMinor.degreePattern(ScaleDegree.iii),
             ChordPattern.augmentedTriad,
           );
           expect(
-            ScalePattern.harmonicMinor.degreePattern(.v),
+            ScalePattern.harmonicMinor.degreePattern(ScaleDegree.v),
             ChordPattern.majorTriad,
           );
 
           expect(
-            ScalePattern.melodicMinor.degreePattern(.ii),
+            ScalePattern.melodicMinor.degreePattern(ScaleDegree.ii),
             ChordPattern.minorTriad,
           );
           expect(
-            ScalePattern.melodicMinor.degreePattern(.iii),
+            ScalePattern.melodicMinor.degreePattern(ScaleDegree.iii),
             ChordPattern.augmentedTriad,
           );
           expect(
-            ScalePattern.melodicMinor.degreePattern(.v),
+            ScalePattern.melodicMinor.degreePattern(ScaleDegree.v),
             ChordPattern.majorTriad,
           );
         },
@@ -487,7 +487,7 @@ void main() {
 
     group('.exclude()', () {
       test('returns a new ScalePattern excluding intervals', () {
-        expect(ScalePattern.major.exclude({.m2}), ScalePattern.majorPentatonic);
+        expect(ScalePattern.major.exclude({Interval.m2}), ScalePattern.majorPentatonic);
       });
     });
 
@@ -496,10 +496,10 @@ void main() {
           'other', () {
         expect(
           const ScalePattern([
-            .m2,
-            .m3,
-            .M2,
-          ]).isEnharmonicWith(const ScalePattern([.m2, .A2, .d3])),
+            Interval.m2,
+            Interval.m3,
+            Interval.M2,
+          ]).isEnharmonicWith(const ScalePattern([Interval.m2, Interval.A2, Interval.d3])),
           isTrue,
         );
       });
@@ -567,37 +567,37 @@ void main() {
 
     group('operator ==()', () {
       test('returns true when other is enharmonic', () {
-        expect(const ScalePattern([.A4]), const ScalePattern([.d5]));
+        expect(const ScalePattern([Interval.A4]), const ScalePattern([Interval.d5]));
       });
     });
 
     group('.hashCode', () {
       test('ignores equal ScalePattern instances in a Set', () {
         final collection = <ScalePattern>{
-          const ScalePattern([.A4]),
-          const ScalePattern([.d5]),
-          .major,
-          .aeolian,
+          const ScalePattern([Interval.A4]),
+          const ScalePattern([Interval.d5]),
+          ScalePattern.major,
+          ScalePattern.aeolian,
           // ignore: equal_elements_in_set test
-          .naturalMinor,
+          ScalePattern.naturalMinor,
           // ignore: equal_elements_in_set test
-          .ionian,
-          .mixolydian,
-          .wholeTone,
+          ScalePattern.ionian,
+          ScalePattern.mixolydian,
+          ScalePattern.wholeTone,
           // Melodic minor scale (ascending only)
-          const ScalePattern([.M2, .m2, .M2, .M2, .M2, .M2, .m2]),
-          .melodicMinor,
+          const ScalePattern([Interval.M2, Interval.m2, Interval.M2, Interval.M2, Interval.M2, Interval.M2, Interval.m2]),
+          ScalePattern.melodicMinor,
         };
         collection.addAll(collection);
         expect(collection.toList(), const <ScalePattern>[
-          ScalePattern([.A4]),
-          .major,
-          .aeolian,
-          .mixolydian,
-          .wholeTone,
+          ScalePattern([Interval.A4]),
+          ScalePattern.major,
+          ScalePattern.aeolian,
+          ScalePattern.mixolydian,
+          ScalePattern.wholeTone,
           // Melodic minor scale (ascending only)
-          ScalePattern([.M2, .m2, .M2, .M2, .M2, .M2, .m2]),
-          .melodicMinor,
+          ScalePattern([Interval.M2, Interval.m2, Interval.M2, Interval.M2, Interval.M2, Interval.M2, Interval.m2]),
+          ScalePattern.melodicMinor,
         ]);
       });
     });

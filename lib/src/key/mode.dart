@@ -37,10 +37,10 @@ sealed class Mode implements Enum, Comparable<Mode> {
 /// Modes of a tonal system.
 enum TonalMode implements Mode {
   /// See [Major mode](https://en.wikipedia.org/wiki/Major_mode).
-  major(.major, brightness: 2),
+  major(ScalePattern.major, brightness: 2),
 
   /// See [Minor mode](https://en.wikipedia.org/wiki/Minor_mode).
-  minor(.naturalMinor, brightness: -1)
+  minor(ScalePattern.naturalMinor, brightness: -1)
   ;
 
   @override
@@ -72,8 +72,8 @@ enum TonalMode implements Mode {
   /// TonalMode.minor.parallel == .major
   /// ```
   TonalMode get parallel => switch (this) {
-    .major => .minor,
-    .minor => .major,
+    TonalMode.major => TonalMode.minor,
+    TonalMode.minor => TonalMode.major,
   };
 
   /// The string representation of this [TonalMode] based on [formatter].
@@ -105,14 +105,14 @@ final class EnglishTonalModeNotation extends StringNotationSystem<TonalMode> {
   @override
   TonalMode parseMatch(RegExpMatch match) =>
       switch (match.namedGroup('mode')?.toLowerCase()) {
-        _major => .major,
-        _ /* _minor */ => .minor,
+        _major => TonalMode.major,
+        _ /* _minor */ => TonalMode.minor,
       };
 
   @override
   String format(TonalMode tonalMode) => switch (tonalMode) {
-    .major => _major,
-    .minor => _minor,
+    TonalMode.major => _major,
+    TonalMode.minor => _minor,
   };
 }
 
@@ -135,14 +135,14 @@ final class GermanTonalModeNotation extends StringNotationSystem<TonalMode> {
   @override
   TonalMode parseMatch(RegExpMatch match) =>
       switch (match.namedGroup('mode')?.toLowerCase()) {
-        _major => .major,
-        _ /* _minor */ => .minor,
+        _major => TonalMode.major,
+        _ /* _minor */ => TonalMode.minor,
       };
 
   @override
   String format(TonalMode tonalMode) => switch (tonalMode) {
-    .major => _major,
-    .minor => _minor,
+    TonalMode.major => _major,
+    TonalMode.minor => _minor,
   }.toUpperFirst();
 }
 
@@ -165,39 +165,39 @@ final class RomanceTonalModeNotation extends StringNotationSystem<TonalMode> {
   @override
   TonalMode parseMatch(RegExpMatch match) =>
       switch (match.namedGroup('mode')?.toLowerCase()) {
-        _major => .major,
-        _ /* _minor */ => .minor,
+        _major => TonalMode.major,
+        _ /* _minor */ => TonalMode.minor,
       };
 
   @override
   String format(TonalMode tonalMode) => switch (tonalMode) {
-    .major => _major,
-    .minor => _minor,
+    TonalMode.major => _major,
+    TonalMode.minor => _minor,
   };
 }
 
 /// Modes of a modal system.
 enum ModalMode implements Mode {
   /// See [Lydian mode](https://en.wikipedia.org/wiki/Lydian_mode).
-  lydian(.lydian, brightness: 3),
+  lydian(ScalePattern.lydian, brightness: 3),
 
   /// See [Ionian mode](https://en.wikipedia.org/wiki/Ionian_mode).
-  ionian(.ionian, brightness: 2),
+  ionian(ScalePattern.ionian, brightness: 2),
 
   /// See [Mixolydian mode](https://en.wikipedia.org/wiki/Mixolydian_mode).
-  mixolydian(.mixolydian, brightness: 1),
+  mixolydian(ScalePattern.mixolydian, brightness: 1),
 
   /// See [Dorian mode](https://en.wikipedia.org/wiki/Dorian_mode).
-  dorian(.dorian, brightness: 0),
+  dorian(ScalePattern.dorian, brightness: 0),
 
   /// See [Aeolian mode](https://en.wikipedia.org/wiki/Aeolian_mode).
-  aeolian(.aeolian, brightness: -1),
+  aeolian(ScalePattern.aeolian, brightness: -1),
 
   /// See [Phrygian mode](https://en.wikipedia.org/wiki/Phrygian_mode).
-  phrygian(.phrygian, brightness: -2),
+  phrygian(ScalePattern.phrygian, brightness: -2),
 
   /// See [Locrian mode](https://en.wikipedia.org/wiki/Locrian_mode).
-  locrian(.locrian, brightness: -3)
+  locrian(ScalePattern.locrian, brightness: -3)
   ;
 
   @override

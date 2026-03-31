@@ -17,15 +17,15 @@ void main() {
     group('.fromIntervalSteps()', () {
       test('creates a new ChordPattern from interval steps', () {
         expect(
-          ChordPattern.fromIntervalSteps(const [.m3, .M3]),
+          ChordPattern.fromIntervalSteps(const [Interval.m3, Interval.M3]),
           ChordPattern.minorTriad,
         );
         expect(
-          ChordPattern.fromIntervalSteps(const [.M3, .M3, .m3]),
+          ChordPattern.fromIntervalSteps(const [Interval.M3, Interval.M3, Interval.m3]),
           ChordPattern.augmentedTriad.add7(ImperfectQuality.major),
         );
         expect(
-          ChordPattern.fromIntervalSteps(const [.M3, .m3, .P5]),
+          ChordPattern.fromIntervalSteps(const [Interval.M3, Interval.m3, Interval.P5]),
           ChordPattern.majorTriad.add9(),
         );
       });
@@ -34,13 +34,13 @@ void main() {
     group('.fromQuality()', () {
       test('creates a new ChordPattern from the given Quality', () {
         expect(
-          ChordPattern.fromQuality(.augmented),
+          ChordPattern.fromQuality(ImperfectQuality.augmented),
           ChordPattern.augmentedTriad,
         );
-        expect(ChordPattern.fromQuality(.major), ChordPattern.majorTriad);
-        expect(ChordPattern.fromQuality(.minor), ChordPattern.minorTriad);
+        expect(ChordPattern.fromQuality(ImperfectQuality.major), ChordPattern.majorTriad);
+        expect(ChordPattern.fromQuality(ImperfectQuality.minor), ChordPattern.minorTriad);
         expect(
-          ChordPattern.fromQuality(.diminished),
+          ChordPattern.fromQuality(ImperfectQuality.diminished),
           ChordPattern.diminishedTriad,
         );
       });
@@ -50,15 +50,15 @@ void main() {
       test('returns the Chord built on Scalable', () {
         expect(
           ChordPattern.majorTriad.on(Note.e),
-          Chord<Note>([.e, .g.sharp, .b]),
+          Chord<Note>([Note.e, Note.g.sharp, Note.b]),
         );
         expect(
           ChordPattern.minorTriad.add7().on(Note.f),
-          Chord<Note>([.f, .a.flat, .c, .e.flat]),
+          Chord<Note>([Note.f, Note.a.flat, Note.c, Note.e.flat]),
         );
         expect(
           ChordPattern.majorTriad.add7().add9().on(Note.d),
-          Chord<Note>([.d, .f.sharp, .a, .c, .e]),
+          Chord<Note>([Note.d, Note.f.sharp, Note.a, Note.c, Note.e]),
         );
         expect(
           ChordPattern.diminishedTriad
@@ -78,19 +78,19 @@ void main() {
       test('returns the Chord built under Scalable', () {
         expect(
           ChordPattern.majorTriad.under(Note.e),
-          const Chord<Note>([.a, .c, .e]),
+          const Chord<Note>([Note.a, Note.c, Note.e]),
         );
         expect(
           ChordPattern.minorTriad.add7().under(Note.f),
-          Chord<Note>([.g, .b.flat, .d, .f]),
+          Chord<Note>([Note.g, Note.b.flat, Note.d, Note.f]),
         );
         expect(
           ChordPattern.majorTriad.add7().add9().under(Note.d),
-          Chord<Note>([.c, .e, .g, .b.flat, .d]),
+          Chord<Note>([Note.c, Note.e, Note.g, Note.b.flat, Note.d]),
         );
         expect(
           ChordPattern.diminishedTriad
-              .add7(.diminished)
+              .add7(ImperfectQuality.diminished)
               .under(Note.b.flat.inOctave(4)),
           Chord([
             Note.c.sharp.inOctave(4),
@@ -105,7 +105,7 @@ void main() {
     group('.rootTriad', () {
       test('returns the root triad of this ChordPattern', () {
         expect(
-          const ChordPattern([.M3, .A5, .M7]).rootTriad,
+          const ChordPattern([Interval.M3, Interval.A5, Interval.M7]).rootTriad,
           ChordPattern.augmentedTriad,
         );
         expect(ChordPattern.majorTriad.rootTriad, ChordPattern.majorTriad);
@@ -114,7 +114,7 @@ void main() {
           ChordPattern.minorTriad,
         );
         expect(
-          const ChordPattern([.m3, .d5, .d7]).rootTriad,
+          const ChordPattern([Interval.m3, Interval.d5, Interval.d7]).rootTriad,
           ChordPattern.diminishedTriad,
         );
       });
@@ -169,11 +169,11 @@ void main() {
         expect(ChordPattern.majorTriad.modifiers, const <Interval>[]);
         expect(
           ChordPattern.minorTriad.add6().add9().modifiers,
-          const <Interval>[.M6, .M9],
+          const <Interval>[Interval.M6, Interval.M9],
         );
         expect(
           ChordPattern.augmentedTriad.sus2().add7().add13().modifiers,
-          const <Interval>[.m7, .M13],
+          const <Interval>[Interval.m7, Interval.M13],
         );
       });
     });
@@ -183,7 +183,7 @@ void main() {
         expect(ChordPattern.minorTriad.augmented, ChordPattern.augmentedTriad);
         expect(
           ChordPattern.majorTriad.add7().add9().augmented,
-          const ChordPattern([.M3, .A5, .m7, .M9]),
+          const ChordPattern([Interval.M3, Interval.A5, Interval.m7, Interval.M9]),
         );
       });
     });
@@ -193,7 +193,7 @@ void main() {
         expect(ChordPattern.minorTriad.major, ChordPattern.majorTriad);
         expect(
           ChordPattern.minorTriad.add7().add9().major,
-          const ChordPattern([.M3, .P5, .m7, .M9]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.m7, Interval.M9]),
         );
       });
     });
@@ -203,7 +203,7 @@ void main() {
         expect(ChordPattern.augmentedTriad.minor, ChordPattern.minorTriad);
         expect(
           ChordPattern.majorTriad.add7().add9().minor,
-          const ChordPattern([.m3, .P5, .m7, .M9]),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m7, Interval.M9]),
         );
       });
     });
@@ -216,43 +216,43 @@ void main() {
         );
         expect(
           ChordPattern.augmentedTriad.add7().add9().diminished,
-          const ChordPattern([.m3, .d5, .m7, .M9]),
+          const ChordPattern([Interval.m3, Interval.d5, Interval.m7, Interval.M9]),
         );
       });
     });
 
     group('.sus2()', () {
       test('turns this ChordPattern into a suspended 2nd chord', () {
-        expect(ChordPattern.majorTriad.sus2(), const ChordPattern([.M2, .P5]));
+        expect(ChordPattern.majorTriad.sus2(), const ChordPattern([Interval.M2, Interval.P5]));
         expect(
           ChordPattern.minorTriad.sus4().sus2(),
-          const ChordPattern([.M2, .P5]),
+          const ChordPattern([Interval.M2, Interval.P5]),
         );
         expect(
           ChordPattern.majorTriad.sus2().sus2(),
-          const ChordPattern([.M2, .P5]),
+          const ChordPattern([Interval.M2, Interval.P5]),
         );
         expect(
           ChordPattern.minorTriad.add7().sus2(),
-          const ChordPattern([.M2, .P5, .m7]),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m7]),
         );
       });
     });
 
     group('.sus4()', () {
       test('turns this ChordPattern into a suspended 4th chord', () {
-        expect(ChordPattern.majorTriad.sus4(), const ChordPattern([.P4, .P5]));
+        expect(ChordPattern.majorTriad.sus4(), const ChordPattern([Interval.P4, Interval.P5]));
         expect(
           ChordPattern.minorTriad.sus2().sus4(),
-          const ChordPattern([.P4, .P5]),
+          const ChordPattern([Interval.P4, Interval.P5]),
         );
         expect(
           ChordPattern.majorTriad.sus4().sus4(),
-          const ChordPattern([.P4, .P5]),
+          const ChordPattern([Interval.P4, Interval.P5]),
         );
         expect(
           ChordPattern.minorTriad.add7().sus4(),
-          const ChordPattern([.P4, .P5, .m7]),
+          const ChordPattern([Interval.P4, Interval.P5, Interval.m7]),
         );
       });
     });
@@ -261,19 +261,19 @@ void main() {
       test('adds a 6th Interval to this ChordPattern', () {
         expect(
           ChordPattern.majorTriad.add6(),
-          const ChordPattern([.M3, .P5, .M6]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.M6]),
         );
         expect(
           ChordPattern.minorTriad.sus2().add6(),
-          const ChordPattern([.M2, .P5, .M6]),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.M6]),
         );
         expect(
-          ChordPattern.majorTriad.sus2().add6(.minor),
-          const ChordPattern([.M2, .P5, .m6]),
+          ChordPattern.majorTriad.sus2().add6(ImperfectQuality.minor),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m6]),
         );
         expect(
-          ChordPattern.minorTriad.add6(.minor).add9(),
-          const ChordPattern([.m3, .P5, .m6, .M9]),
+          ChordPattern.minorTriad.add6(ImperfectQuality.minor).add9(),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m6, Interval.M9]),
         );
       });
     });
@@ -282,19 +282,19 @@ void main() {
       test('adds a 7th Interval to this ChordPattern', () {
         expect(
           ChordPattern.majorTriad.add7(),
-          const ChordPattern([.M3, .P5, .m7]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.m7]),
         );
         expect(
           ChordPattern.minorTriad.sus2().add7(),
-          const ChordPattern([.M2, .P5, .m7]),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m7]),
         );
         expect(
-          ChordPattern.majorTriad.sus2().add7(.major),
-          const ChordPattern([.M2, .P5, .M7]),
+          ChordPattern.majorTriad.sus2().add7(ImperfectQuality.major),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.M7]),
         );
         expect(
-          ChordPattern.minorTriad.add7(.major),
-          const ChordPattern([.m3, .P5, .M7]),
+          ChordPattern.minorTriad.add7(ImperfectQuality.major),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.M7]),
         );
       });
     });
@@ -303,19 +303,19 @@ void main() {
       test('adds a 9th Interval to this ChordPattern', () {
         expect(
           ChordPattern.majorTriad.add9(),
-          const ChordPattern([.M3, .P5, .M9]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.M9]),
         );
         expect(
           ChordPattern.minorTriad.sus4().add9(),
-          const ChordPattern([.P4, .P5, .M9]),
+          const ChordPattern([Interval.P4, Interval.P5, Interval.M9]),
         );
         expect(
-          ChordPattern.majorTriad.sus2().add9(.minor),
-          const ChordPattern([.M2, .P5, .m9]),
+          ChordPattern.majorTriad.sus2().add9(ImperfectQuality.minor),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m9]),
         );
         expect(
-          ChordPattern.minorTriad.add9(.minor),
-          const ChordPattern([.m3, .P5, .m9]),
+          ChordPattern.minorTriad.add9(ImperfectQuality.minor),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m9]),
         );
       });
     });
@@ -324,19 +324,19 @@ void main() {
       test('adds an 11th Interval to this ChordPattern', () {
         expect(
           ChordPattern.majorTriad.add11(),
-          const ChordPattern([.M3, .P5, .P11]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.P11]),
         );
         expect(
           ChordPattern.minorTriad.add7().add9().add11(),
-          const ChordPattern([.m3, .P5, .m7, .M9, .P11]),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m7, Interval.M9, Interval.P11]),
         );
         expect(
-          ChordPattern.majorTriad.sus2().add9(.minor).add11(.diminished),
-          const ChordPattern([.M2, .P5, .m9, .d11]),
+          ChordPattern.majorTriad.sus2().add9(ImperfectQuality.minor).add11(PerfectQuality.diminished),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m9, Interval.d11]),
         );
         expect(
-          ChordPattern.minorTriad.add11(.augmented),
-          const ChordPattern([.m3, .P5, .A11]),
+          ChordPattern.minorTriad.add11(PerfectQuality.augmented),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.A11]),
         );
       });
     });
@@ -345,23 +345,30 @@ void main() {
       test('adds an 13th Interval to this ChordPattern', () {
         expect(
           ChordPattern.majorTriad.add13(),
-          const ChordPattern([.M3, .P5, .M13]),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.M13]),
         );
         expect(
           ChordPattern.minorTriad.add7().add9().add11().add13(),
-          const ChordPattern([.m3, .P5, .m7, .M9, .P11, .M13]),
+          const ChordPattern([
+            Interval.m3,
+            Interval.P5,
+            Interval.m7,
+            Interval.M9,
+            Interval.P11,
+            Interval.M13,
+          ]),
         );
         expect(
           ChordPattern.majorTriad
-              .add9(.minor)
-              .add11(.augmented)
+              .add9(ImperfectQuality.minor)
+              .add11(PerfectQuality.augmented)
               .sus2()
-              .add13(.minor),
-          const ChordPattern([.M2, .P5, .m9, .A11, .m13]),
+              .add13(ImperfectQuality.minor),
+          const ChordPattern([Interval.M2, Interval.P5, Interval.m9, Interval.A11, Interval.m13]),
         );
         expect(
-          ChordPattern.minorTriad.add13(.minor),
-          const ChordPattern([.m3, .P5, .m13]),
+          ChordPattern.minorTriad.add13(ImperfectQuality.minor),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m13]),
         );
       });
     });
@@ -369,23 +376,23 @@ void main() {
     group('.add()', () {
       test('adds an Interval to this ChordPattern', () {
         expect(
-          ChordPattern.majorTriad.add(.M2, replaceSizes: const {.third}),
-          const ChordPattern([.M2, .P5]),
+          ChordPattern.majorTriad.add(Interval.M2, replaceSizes: const {Size.third}),
+          const ChordPattern([Interval.M2, Interval.P5]),
         );
         expect(
-          ChordPattern.majorTriad.add(.M7),
-          const ChordPattern([.M3, .P5, .M7]),
+          ChordPattern.majorTriad.add(Interval.M7),
+          const ChordPattern([Interval.M3, Interval.P5, Interval.M7]),
         );
       });
 
       test('ignores any previous Interval size in this ChordPattern', () {
         expect(
-          const ChordPattern([.m3, .P5, .M7]).add(.M7),
-          const ChordPattern([.m3, .P5, .M7]),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.M7]).add(Interval.M7),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.M7]),
         );
         expect(
-          const ChordPattern([.m3, .P5, .M7]).add(.m7),
-          const ChordPattern([.m3, .P5, .m7]),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.M7]).add(Interval.m7),
+          const ChordPattern([Interval.m3, Interval.P5, Interval.m7]),
         );
       });
     });
@@ -393,17 +400,17 @@ void main() {
     group('.hashCode', () {
       test('ignores equal ChordPattern instances in a Set', () {
         final collection = <ChordPattern>{
-          .augmentedTriad,
-          .majorTriad,
-          .minorTriad,
-          .diminishedTriad,
+          ChordPattern.augmentedTriad,
+          ChordPattern.majorTriad,
+          ChordPattern.minorTriad,
+          ChordPattern.diminishedTriad,
         };
         collection.addAll(collection);
         expect(collection.toList(), <ChordPattern>[
-          .augmentedTriad,
-          .majorTriad,
-          .minorTriad,
-          .diminishedTriad,
+          ChordPattern.augmentedTriad,
+          ChordPattern.majorTriad,
+          ChordPattern.minorTriad,
+          ChordPattern.diminishedTriad,
         ]);
       });
     });
@@ -420,22 +427,22 @@ void main() {
         expect(ChordPattern.parse('7'), ChordPattern.majorTriad.add7());
         expect(
           ChordPattern.parse('maj7'),
-          ChordPattern.majorTriad.add7(.major),
+          ChordPattern.majorTriad.add7(ImperfectQuality.major),
         );
         expect(ChordPattern.parse('-7'), ChordPattern.minorTriad.add7());
         expect(
           ChordPattern.parse('- maj7'),
-          ChordPattern.minorTriad.add7(.major),
+          ChordPattern.minorTriad.add7(ImperfectQuality.major),
         );
         expect(
           ChordPattern.parse('-maj7'),
-          ChordPattern.minorTriad.add7(.major),
+          ChordPattern.minorTriad.add7(ImperfectQuality.major),
         );
         expect(ChordPattern.parse('ø'), ChordPattern.diminishedTriad.add7());
-        expect(ChordPattern.parse('sus2'), const ChordPattern([.M2, .P5]));
-        expect(ChordPattern.parse('sus4'), const ChordPattern([.P4, .P5]));
-        expect(ChordPattern.parse(' SuS2 '), const ChordPattern([.M2, .P5]));
-        expect(ChordPattern.parse(' sus4 '), const ChordPattern([.P4, .P5]));
+        expect(ChordPattern.parse('sus2'), const ChordPattern([Interval.M2, Interval.P5]));
+        expect(ChordPattern.parse('sus4'), const ChordPattern([Interval.P4, Interval.P5]));
+        expect(ChordPattern.parse(' SuS2 '), const ChordPattern([Interval.M2, Interval.P5]));
+        expect(ChordPattern.parse(' sus4 '), const ChordPattern([Interval.P4, Interval.P5]));
       });
     });
 
@@ -447,15 +454,15 @@ void main() {
         expect(ChordPattern.diminishedTriad.toString(), 'dim');
 
         expect(ChordPattern.majorTriad.add7().toString(), '7');
-        expect(ChordPattern.majorTriad.add7(.major).toString(), 'maj7');
+        expect(ChordPattern.majorTriad.add7(ImperfectQuality.major).toString(), 'maj7');
         expect(ChordPattern.minorTriad.add7().toString(), '-7');
         expect(ChordPattern.minorTriad.add9().toString(), '-9');
         expect(ChordPattern.minorTriad.add11().toString(), '-11');
         expect(ChordPattern.minorTriad.add13().toString(), '-13');
-        expect(ChordPattern.minorTriad.add7(.major).toString(), '-maj7');
+        expect(ChordPattern.minorTriad.add7(ImperfectQuality.major).toString(), '-maj7');
         expect(ChordPattern.diminishedTriad.add7().toString(), 'ø');
         expect(
-          ChordPattern.diminishedTriad.add7(.diminished).toString(),
+          ChordPattern.diminishedTriad.add7(ImperfectQuality.diminished).toString(),
           'º',
         );
 
@@ -469,27 +476,27 @@ void main() {
         expect(ChordPattern.minorTriad.add7().add9().toString(), '-7 9');
         expect(ChordPattern.minorTriad.add7().add9().toString(), '-7 9');
         expect(
-          ChordPattern.majorTriad.add7(.major).add9().toString(),
+          ChordPattern.majorTriad.add7(ImperfectQuality.major).add9().toString(),
           'maj7 9',
         );
 
-        expect(ChordPattern.majorTriad.add9(.diminished).toString(), '𝄫9');
-        expect(ChordPattern.majorTriad.add9(.minor).toString(), '♭9');
+        expect(ChordPattern.majorTriad.add9(ImperfectQuality.diminished).toString(), '𝄫9');
+        expect(ChordPattern.majorTriad.add9(ImperfectQuality.minor).toString(), '♭9');
         expect(ChordPattern.majorTriad.add9().toString(), '9');
-        expect(ChordPattern.majorTriad.add9(.augmented).toString(), '♯9');
+        expect(ChordPattern.majorTriad.add9(ImperfectQuality.augmented).toString(), '♯9');
 
-        expect(ChordPattern.majorTriad.add11(.diminished).toString(), '♭11');
+        expect(ChordPattern.majorTriad.add11(PerfectQuality.diminished).toString(), '♭11');
         expect(ChordPattern.majorTriad.add11().toString(), '11');
-        expect(ChordPattern.majorTriad.add11(.augmented).toString(), '♯11');
+        expect(ChordPattern.majorTriad.add11(PerfectQuality.augmented).toString(), '♯11');
         expect(
-          ChordPattern.majorTriad.add11(.doublyAugmented).toString(),
+          ChordPattern.majorTriad.add11(PerfectQuality.doublyAugmented).toString(),
           '𝄪11',
         );
 
-        expect(ChordPattern.majorTriad.add13(.diminished).toString(), '𝄫13');
-        expect(ChordPattern.majorTriad.add13(.minor).toString(), '♭13');
+        expect(ChordPattern.majorTriad.add13(ImperfectQuality.diminished).toString(), '𝄫13');
+        expect(ChordPattern.majorTriad.add13(ImperfectQuality.minor).toString(), '♭13');
         expect(ChordPattern.majorTriad.add13().toString(), '13');
-        expect(ChordPattern.majorTriad.add13(.augmented).toString(), '♯13');
+        expect(ChordPattern.majorTriad.add13(ImperfectQuality.augmented).toString(), '♯13');
       });
     });
   });

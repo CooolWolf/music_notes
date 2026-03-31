@@ -7,6 +7,7 @@ import '../harmony/chord.dart';
 import '../harmony/harmonic_function.dart';
 import '../interval/interval.dart';
 import '../interval/quality.dart';
+import '../interval/size.dart';
 import '../scalable.dart';
 import '../transposable.dart';
 import 'scale_degree.dart';
@@ -102,8 +103,8 @@ class Scale<T extends Scalable<T>> implements Transposable<Scale<T>> {
     if (scaleDegree.semitonesDelta == 0) return scalable;
 
     return scalable.transposeBy(
-      .perfect(
-        .unison,
+      Interval.perfect(
+        Size.unison,
         PerfectQuality(scaleDegree.semitonesDelta.abs()),
       ).withDescending(scaleDegree.semitonesDelta.isNegative),
     );

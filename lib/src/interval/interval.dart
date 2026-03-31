@@ -37,124 +37,124 @@ final class Interval
   const Interval._(this.size, this.quality);
 
   /// A diminished unison [Interval].
-  static const d1 = Interval.perfect(.unison, .diminished);
+  static const d1 = Interval.perfect(Size.unison, PerfectQuality.diminished);
 
   /// A perfect unison [Interval].
-  static const P1 = Interval.perfect(.unison);
+  static const P1 = Interval.perfect(Size.unison);
 
   /// An augmented unison [Interval].
-  static const A1 = Interval.perfect(.unison, .augmented);
+  static const A1 = Interval.perfect(Size.unison, PerfectQuality.augmented);
 
   /// A diminished second [Interval].
-  static const d2 = Interval.imperfect(.second, .diminished);
+  static const d2 = Interval.imperfect(Size.second, ImperfectQuality.diminished);
 
   /// A minor second [Interval].
-  static const m2 = Interval.imperfect(.second, .minor);
+  static const m2 = Interval.imperfect(Size.second, ImperfectQuality.minor);
 
   /// A major second [Interval].
-  static const M2 = Interval.imperfect(.second, .major);
+  static const M2 = Interval.imperfect(Size.second, ImperfectQuality.major);
 
   /// An augmented second [Interval].
-  static const A2 = Interval.imperfect(.second, .augmented);
+  static const A2 = Interval.imperfect(Size.second, ImperfectQuality.augmented);
 
   /// A diminished third [Interval].
-  static const d3 = Interval.imperfect(.third, .diminished);
+  static const d3 = Interval.imperfect(Size.third, ImperfectQuality.diminished);
 
   /// A minor third [Interval].
-  static const m3 = Interval.imperfect(.third, .minor);
+  static const m3 = Interval.imperfect(Size.third, ImperfectQuality.minor);
 
   /// A major third [Interval].
-  static const M3 = Interval.imperfect(.third, .major);
+  static const M3 = Interval.imperfect(Size.third, ImperfectQuality.major);
 
   /// An augmented third [Interval].
-  static const A3 = Interval.imperfect(.third, .augmented);
+  static const A3 = Interval.imperfect(Size.third, ImperfectQuality.augmented);
 
   /// A diminished fourth [Interval].
-  static const d4 = Interval.perfect(.fourth, .diminished);
+  static const d4 = Interval.perfect(Size.fourth, PerfectQuality.diminished);
 
   /// A perfect fourth [Interval].
-  static const P4 = Interval.perfect(.fourth);
+  static const P4 = Interval.perfect(Size.fourth);
 
   /// An augmented fourth [Interval].
-  static const A4 = Interval.perfect(.fourth, .augmented);
+  static const A4 = Interval.perfect(Size.fourth, PerfectQuality.augmented);
 
   /// A diminished fifth [Interval].
-  static const d5 = Interval.perfect(.fifth, .diminished);
+  static const d5 = Interval.perfect(Size.fifth, PerfectQuality.diminished);
 
   /// A perfect fifth [Interval].
-  static const P5 = Interval.perfect(.fifth);
+  static const P5 = Interval.perfect(Size.fifth);
 
   /// An augmented fifth [Interval].
-  static const A5 = Interval.perfect(.fifth, .augmented);
+  static const A5 = Interval.perfect(Size.fifth, PerfectQuality.augmented);
 
   /// A diminished sixth [Interval].
-  static const d6 = Interval.imperfect(.sixth, .diminished);
+  static const d6 = Interval.imperfect(Size.sixth, ImperfectQuality.diminished);
 
   /// A minor sixth [Interval].
-  static const m6 = Interval.imperfect(.sixth, .minor);
+  static const m6 = Interval.imperfect(Size.sixth, ImperfectQuality.minor);
 
   /// A major sixth [Interval].
-  static const M6 = Interval.imperfect(.sixth, .major);
+  static const M6 = Interval.imperfect(Size.sixth, ImperfectQuality.major);
 
   /// An augmented sixth [Interval].
-  static const A6 = Interval.imperfect(.sixth, .augmented);
+  static const A6 = Interval.imperfect(Size.sixth, ImperfectQuality.augmented);
 
   /// A diminished seventh [Interval].
-  static const d7 = Interval.imperfect(.seventh, .diminished);
+  static const d7 = Interval.imperfect(Size.seventh, ImperfectQuality.diminished);
 
   /// A minor seventh [Interval].
-  static const m7 = Interval.imperfect(.seventh, .minor);
+  static const m7 = Interval.imperfect(Size.seventh, ImperfectQuality.minor);
 
   /// A major seventh [Interval].
-  static const M7 = Interval.imperfect(.seventh, .major);
+  static const M7 = Interval.imperfect(Size.seventh, ImperfectQuality.major);
 
   /// An augmented seventh [Interval].
-  static const A7 = Interval.imperfect(.seventh, .augmented);
+  static const A7 = Interval.imperfect(Size.seventh, ImperfectQuality.augmented);
 
   /// A diminished octave [Interval].
-  static const d8 = Interval.perfect(.octave, .diminished);
+  static const d8 = Interval.perfect(Size.octave, PerfectQuality.diminished);
 
   /// A perfect octave [Interval].
-  static const P8 = Interval.perfect(.octave);
+  static const P8 = Interval.perfect(Size.octave);
 
   /// An augmented octave [Interval].
-  static const A8 = Interval.perfect(.octave, .augmented);
+  static const A8 = Interval.perfect(Size.octave, PerfectQuality.augmented);
 
   /// A diminished ninth [Interval].
-  static const d9 = Interval.imperfect(.ninth, .diminished);
+  static const d9 = Interval.imperfect(Size.ninth, ImperfectQuality.diminished);
 
   /// A minor ninth [Interval].
-  static const m9 = Interval.imperfect(.ninth, .minor);
+  static const m9 = Interval.imperfect(Size.ninth, ImperfectQuality.minor);
 
   /// A major ninth [Interval].
-  static const M9 = Interval.imperfect(.ninth, .major);
+  static const M9 = Interval.imperfect(Size.ninth, ImperfectQuality.major);
 
   /// An augmented ninth [Interval].
-  static const A9 = Interval.imperfect(.ninth, .augmented);
+  static const A9 = Interval.imperfect(Size.ninth, ImperfectQuality.augmented);
 
   /// A diminished eleventh [Interval].
-  static const d11 = Interval.perfect(.eleventh, .diminished);
+  static const d11 = Interval.perfect(Size.eleventh, PerfectQuality.diminished);
 
   /// A perfect eleventh [Interval].
-  static const P11 = Interval.perfect(.eleventh);
+  static const P11 = Interval.perfect(Size.eleventh);
 
   /// An augmented eleventh [Interval].
-  static const A11 = Interval.perfect(.eleventh, .augmented);
+  static const A11 = Interval.perfect(Size.eleventh, PerfectQuality.augmented);
 
   /// A diminished thirteenth [Interval].
-  static const d13 = Interval.imperfect(.thirteenth, .diminished);
+  static const d13 = Interval.imperfect(Size.thirteenth, ImperfectQuality.diminished);
 
   /// A minor thirteenth [Interval].
-  static const m13 = Interval.imperfect(.thirteenth, .minor);
+  static const m13 = Interval.imperfect(Size.thirteenth, ImperfectQuality.minor);
 
   /// A major thirteenth [Interval].
-  static const M13 = Interval.imperfect(.thirteenth, .major);
+  static const M13 = Interval.imperfect(Size.thirteenth, ImperfectQuality.major);
 
   /// An augmented thirteenth [Interval].
-  static const A13 = Interval.imperfect(.thirteenth, .augmented);
+  static const A13 = Interval.imperfect(Size.thirteenth, ImperfectQuality.augmented);
 
   /// Creates a new [Interval] allowing only perfect quality [size]s.
-  const Interval.perfect(this.size, [PerfectQuality this.quality = .perfect])
+  const Interval.perfect(this.size, [PerfectQuality this.quality = PerfectQuality.perfect])
     // Copied from [.isPerfect] to allow const.
     : assert(
         ((1 << ((size < 0 ? 0 - size : size) % 7)) & 50) != 0,
@@ -172,12 +172,12 @@ final class Interval
   /// Creates a new [Interval] from [size] and [Quality.semitones].
   factory Interval.fromSizeAndQualitySemitones(Size size, int semitones) =>
       size.isPerfect
-      ? .perfect(size, PerfectQuality(semitones))
-      : .imperfect(size, ImperfectQuality(semitones));
+      ? Interval.perfect(size, PerfectQuality(semitones))
+      : Interval.imperfect(size, ImperfectQuality(semitones));
 
   /// Creates a new [Interval] from [size] and [Interval.semitones].
   factory Interval.fromSizeAndSemitones(Size size, int semitones) =>
-      .fromSizeAndQualitySemitones(
+      Interval.fromSizeAndQualitySemitones(
         size,
         semitones * size.sign - size.semitones.abs(),
       );
@@ -185,7 +185,7 @@ final class Interval
   /// Creates a new [Interval] from the given distance in [semitones].
   /// The size is inferred.
   factory Interval.fromSemitones(int semitones) =>
-      .fromSizeAndSemitones(.nearestFromSemitones(semitones), semitones);
+      Interval.fromSizeAndSemitones(Size.nearestFromSemitones(semitones), semitones);
 
   /// The chain of [StringParser]s used to parse an [Interval].
   static const parsers = [IntervalNotation()];
@@ -234,7 +234,7 @@ final class Interval
   /// (-Interval.m2).ascending == .m2
   /// Interval.M3.ascending == .M3
   /// ```
-  Interval get ascending => isDescending ? ._(-size, quality) : this;
+  Interval get ascending => isDescending ? Interval._(-size, quality) : this;
 
   /// The descending version of this [Interval].
   ///
@@ -243,7 +243,7 @@ final class Interval
   /// Interval.M3.descending == -Interval.M3
   /// (-Interval.m2).descending == -Interval.m2
   /// ```
-  Interval get descending => isDescending ? this : ._(-size, quality);
+  Interval get descending => isDescending ? this : Interval._(-size, quality);
 
   /// Whether this [Interval] is descending.
   ///
@@ -290,7 +290,7 @@ final class Interval
   /// Interval.m9.inversion == .M7
   /// Interval.P11.inversion == .P5
   /// ```
-  Interval get inversion => ._(size.inversion, quality.inversion);
+  Interval get inversion => Interval._(size.inversion, quality.inversion);
 
   /// The simplified version of this [Interval].
   ///
@@ -301,7 +301,7 @@ final class Interval
   /// Interval.P8.simple == .P8
   /// (-Interval.M3).simple == -Interval.M3
   /// ```
-  Interval get simple => ._(size.simple, quality);
+  Interval get simple => Interval._(size.simple, quality);
 
   /// Whether this [Interval] is greater than [.octave].
   ///
@@ -336,7 +336,7 @@ final class Interval
   /// Interval.A4.respellBySize(.fifth) == .d5
   /// Interval.d3.respellBySize(.second) == .M2
   /// ```
-  Interval respellBySize(Size size) => .fromSizeAndSemitones(size, semitones);
+  Interval respellBySize(Size size) => Interval.fromSizeAndSemitones(size, semitones);
 
   /// This [Interval] respelled upwards while keeping the same number of
   /// [semitones].
@@ -369,7 +369,7 @@ final class Interval
   /// Interval.A3.respelledDownwards == .P4
   /// ```
   @override
-  Interval get respelledSimple => .fromSemitones(semitones);
+  Interval get respelledSimple => Interval.fromSemitones(semitones);
 
   /// The circle distance between [from] and [to] in this [Interval],
   /// including all visited `notes`.
@@ -487,7 +487,7 @@ final class Interval
   /// -Interval.perfect(-Size.fifth) == .P5
   /// -Interval.m3 == (-Size.third).minor
   /// ```
-  Interval operator -() => ._(-size, quality);
+  Interval operator -() => Interval._(-size, quality);
 
   @override
   bool operator ==(Object other) =>
@@ -559,7 +559,7 @@ final class IntervalNotation extends StringNotationSystem<Interval> {
       throw FormatException('Invalid Quality', quality, 0);
     }
 
-    return ._(size, parser.parseMatch(match));
+    return Interval._(size, parser.parseMatch(match));
   }
 
   @override

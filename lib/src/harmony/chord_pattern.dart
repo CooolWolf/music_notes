@@ -28,16 +28,16 @@ class ChordPattern with Chordable<ChordPattern> {
   const ChordPattern(this._intervals);
 
   /// A diminished triad [ChordPattern].
-  static const diminishedTriad = ChordPattern([.m3, .d5]);
+  static const diminishedTriad = ChordPattern([Interval.m3, Interval.d5]);
 
   /// A minor triad [ChordPattern].
-  static const minorTriad = ChordPattern([.m3, .P5]);
+  static const minorTriad = ChordPattern([Interval.m3, Interval.P5]);
 
   /// A major triad [ChordPattern].
-  static const majorTriad = ChordPattern([.M3, .P5]);
+  static const majorTriad = ChordPattern([Interval.M3, Interval.P5]);
 
   /// An augmented triad [ChordPattern].
-  static const augmentedTriad = ChordPattern([.M3, .A5]);
+  static const augmentedTriad = ChordPattern([Interval.M3, Interval.A5]);
 
   /// Creates a new [ChordPattern] from [intervalSteps].
   ///
@@ -62,10 +62,10 @@ class ChordPattern with Chordable<ChordPattern> {
   /// ```
   factory ChordPattern.fromQuality(ImperfectQuality quality) =>
       switch (quality) {
-        .diminished => diminishedTriad,
-        .minor => minorTriad,
-        .major => majorTriad,
-        .augmented => augmentedTriad,
+        ImperfectQuality.diminished => diminishedTriad,
+        ImperfectQuality.minor => minorTriad,
+        ImperfectQuality.major => majorTriad,
+        ImperfectQuality.augmented => augmentedTriad,
         _ => majorTriad,
       };
 
@@ -258,33 +258,33 @@ final class ChordPatternNotation extends StringNotationSystem<ChordPattern> {
   ChordPattern parse(String source) {
     var s = source.replaceAll(' ', '').toLowerCase();
 
-    if (s == _halfDiminished) return .diminishedTriad.add7();
+    if (s == _halfDiminished) return ChordPattern.diminishedTriad.add7();
 
     ChordPattern triad;
     if (s.startsWith(_diminishedTriad)) {
-      triad = .diminishedTriad;
+      triad = ChordPattern.diminishedTriad;
       s = s.substring(3);
     } else if (s.startsWith(_augmentedTriad)) {
-      triad = .augmentedTriad;
+      triad = ChordPattern.augmentedTriad;
       s = s.substring(1);
     } else if (s.startsWith(_minorTriad)) {
-      triad = .minorTriad;
+      triad = ChordPattern.minorTriad;
       s = s.substring(1);
     } else {
-      triad = .majorTriad;
+      triad = ChordPattern.majorTriad;
     }
 
     if (s.startsWith('$_majorSeventh${Size.seventh}')) {
-      return triad.add7(.major);
+      return triad.add7(ImperfectQuality.major);
     } else if (s.startsWith('${Size.seventh}')) {
       return triad.add7();
     }
 
     if (s.contains('$_sus${Size.second}')) {
-      triad = const ChordPattern([.M2, .P5]);
+      triad = const ChordPattern([Interval.M2, Interval.P5]);
       s = s.replaceAll('$_sus${Size.second}', '');
     } else if (s.contains('$_sus${Size.fourth}')) {
-      triad = const ChordPattern([.P4, .P5]);
+      triad = const ChordPattern([Interval.P4, Interval.P5]);
       s = s.replaceAll('$_sus${Size.fourth}', '');
     }
 
@@ -317,17 +317,17 @@ final class ChordPatternNotation extends StringNotationSystem<ChordPattern> {
     }
 
     if (chordPattern.intervals.first.size
-        case (.second || .fourth) && final size) {
+        case (Size.second || Size.fourth) && final size) {
       buffer.write('$_sus$size');
     }
 
     final intervals = chordPattern.modifiers.map((interval) {
       final part = switch (interval) {
-        Interval(size: .seventh, quality: ImperfectQuality.major) =>
+        Interval(size: Size.seventh, quality: ImperfectQuality.major) =>
           _majorSeventh,
-        Interval(size: .ninth || .thirteenth, :final quality) =>
+        Interval(size: Size.ninth || Size.thirteenth, :final quality) =>
           accidentalNotation.format(Accidental(quality.semitones - 1)),
-        Interval(size: .eleventh, :final quality) => accidentalNotation.format(
+        Interval(size: Size.eleventh, :final quality) => accidentalNotation.format(
           Accidental(quality.semitones),
         ),
         _ => '',

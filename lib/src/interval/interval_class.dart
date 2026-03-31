@@ -85,11 +85,11 @@ final class IntervalClass
 
     if (size != null) {
       return SplayTreeSet<Interval>.of({
-        .fromSizeAndSemitones(size, semitones),
+        Interval.fromSizeAndSemitones(size, semitones),
         for (var i = 1; i <= distance; i++) ...[
           if (size.incrementBy(-i) != 0)
-            .fromSizeAndSemitones(Size(size.incrementBy(-i)), semitones),
-          .fromSizeAndSemitones(Size(size.incrementBy(i)), semitones),
+            Interval.fromSizeAndSemitones(Size(size.incrementBy(-i)), semitones),
+          Interval.fromSizeAndSemitones(Size(size.incrementBy(i)), semitones),
         ],
       });
     }
@@ -98,12 +98,12 @@ final class IntervalClass
 
     return SplayTreeSet<Interval>.of({
       for (var i = 1; i <= distanceClamp; i++) ...[
-        .fromSizeAndSemitones(
-          .fromSemitones(semitones.incrementBy(-i))!,
+        Interval.fromSizeAndSemitones(
+          Size.fromSemitones(semitones.incrementBy(-i))!,
           semitones,
         ),
-        .fromSizeAndSemitones(
-          .fromSemitones(semitones.incrementBy(i))!,
+        Interval.fromSizeAndSemitones(
+          Size.fromSemitones(semitones.incrementBy(i))!,
           semitones,
         ),
       ],

@@ -278,7 +278,7 @@ final class PerfectQualityNotation
 
     return switch (quality[0]) {
       _diminishedSymbol => PerfectQuality(-quality.length),
-      _perfectSymbol => .perfect,
+      _perfectSymbol => PerfectQuality.perfect,
       _ /* _augmentedSymbol */ => PerfectQuality(quality.length),
     };
   }
@@ -316,8 +316,8 @@ final class ImperfectQualityNotation
 
     return switch (quality[0]) {
       _diminishedSymbol => ImperfectQuality(-quality.length),
-      _minorSymbol => .minor,
-      _majorSymbol => .major,
+      _minorSymbol => ImperfectQuality.minor,
+      _majorSymbol => ImperfectQuality.major,
       _ /* _augmentedSymbol */ => ImperfectQuality(quality.length + 1),
     };
   }

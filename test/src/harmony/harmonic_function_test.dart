@@ -17,14 +17,14 @@ void main() {
     group('operator /()', () {
       test('returns the HarmonicFunction relating this to other', () {
         expect(
-          HarmonicFunction.dominantV / .dominantV,
-          HarmonicFunction([.v.major, .v.major]),
+          HarmonicFunction.dominantV / HarmonicFunction.dominantV,
+          HarmonicFunction([ScaleDegree.v.major, ScaleDegree.v.major]),
         );
-        expect(HarmonicFunction.ii / .ii, const HarmonicFunction([.ii, .ii]));
-        expect(HarmonicFunction.vi / .iv, const HarmonicFunction([.vi, .iv]));
+        expect(HarmonicFunction.ii / HarmonicFunction.ii, const HarmonicFunction([ScaleDegree.ii, ScaleDegree.ii]));
+        expect(HarmonicFunction.vi / HarmonicFunction.iv, const HarmonicFunction([ScaleDegree.vi, ScaleDegree.iv]));
         expect(
-          HarmonicFunction.i / .ii / .iii,
-          const HarmonicFunction([.i, .ii, .iii]),
+          HarmonicFunction.i / HarmonicFunction.ii / HarmonicFunction.iii,
+          const HarmonicFunction([ScaleDegree.i, ScaleDegree.ii, ScaleDegree.iii]),
         );
       });
     });
@@ -33,9 +33,9 @@ void main() {
       test('returns the string representation of this HarmonicFunction', () {
         expect(HarmonicFunction.i.toString(), 'I');
         expect(HarmonicFunction.vii.toString(), 'VII');
-        expect((HarmonicFunction.dominantV / .dominantV).toString(), 'V/V');
+        expect((HarmonicFunction.dominantV / HarmonicFunction.dominantV).toString(), 'V/V');
         expect(
-          (HarmonicFunction([.iv.minor]) / .neapolitanSixth / .dominantV)
+          (HarmonicFunction([ScaleDegree.iv.minor]) / HarmonicFunction.neapolitanSixth / HarmonicFunction.dominantV)
               .toString(),
           'iv/♭II6/V',
         );
@@ -46,20 +46,20 @@ void main() {
       test('returns the same hashCode for equal HarmonicFunctions', () {
         expect(
           // ignore: prefer_const_constructors, prefer_const_literals_to_create_immutables test
-          HarmonicFunction([.i]).hashCode,
+          HarmonicFunction([ScaleDegree.i]).hashCode,
           // ignore: prefer_const_constructors, prefer_const_literals_to_create_immutables test
-          HarmonicFunction([.i]).hashCode,
+          HarmonicFunction([ScaleDegree.i]).hashCode,
         );
         expect(
           // ignore: prefer_const_constructors, prefer_const_literals_to_create_immutables test
           HarmonicFunction([
             // ignore: prefer_const_constructors test
-            ScaleDegree(2, quality: .major, inversion: 1, semitonesDelta: -1),
+            ScaleDegree(2, quality: ImperfectQuality.major, inversion: 1, semitonesDelta: -1),
           ]).hashCode,
           // ignore: prefer_const_constructors, prefer_const_literals_to_create_immutables test
           HarmonicFunction([
             // ignore: prefer_const_constructors test
-            ScaleDegree(2, quality: .major, inversion: 1, semitonesDelta: -1),
+            ScaleDegree(2, quality: ImperfectQuality.major, inversion: 1, semitonesDelta: -1),
           ]).hashCode,
         );
       });
@@ -70,24 +70,24 @@ void main() {
           isNot(HarmonicFunction.ii.hashCode),
         );
         expect(
-          const HarmonicFunction([.vi, .i]).hashCode,
+          const HarmonicFunction([ScaleDegree.vi, ScaleDegree.i]).hashCode,
           isNot(HarmonicFunction.vi.hashCode),
         );
       });
 
       test('ignores equal HarmonicFunction instances in a Set', () {
         final collection = <HarmonicFunction>{
-          .i,
-          .neapolitanSixth,
-          .iii,
-          HarmonicFunction.iv / .iv,
+          HarmonicFunction.i,
+          HarmonicFunction.neapolitanSixth,
+          HarmonicFunction.iii,
+          HarmonicFunction.iv / HarmonicFunction.iv,
         };
         collection.addAll(collection);
         expect(collection.toList(), <HarmonicFunction>[
-          .i,
-          .neapolitanSixth,
-          .iii,
-          HarmonicFunction.iv / .iv,
+          HarmonicFunction.i,
+          HarmonicFunction.neapolitanSixth,
+          HarmonicFunction.iii,
+          HarmonicFunction.iv / HarmonicFunction.iv,
         ]);
       });
     });

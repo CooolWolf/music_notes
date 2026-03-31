@@ -45,7 +45,7 @@ final class Pitch extends Scalable<Pitch>
   const Pitch(this.note, {required this.octave});
 
   /// The reference [Pitch].
-  static const reference = Pitch(.a, octave: referenceOctave);
+  static const reference = Pitch(Note.a, octave: referenceOctave);
 
   /// The reference octave.
   static const referenceOctave = 4;
@@ -128,8 +128,8 @@ final class Pitch extends Scalable<Pitch>
   @override
   int get semitones => note.semitones + octave * chromaticDivisions;
 
-  static const _lowerMidiPitch = Pitch(.c, octave: -1);
-  static const _higherMidiPitch = Pitch(.g, octave: 9);
+  static const _lowerMidiPitch = Pitch(Note.c, octave: -1);
+  static const _higherMidiPitch = Pitch(Note.g, octave: 9);
 
   /// The MIDI number (an integer from 0 to 127) of this [Pitch],
   /// or `null` for pitches out of the MIDI range.
@@ -274,7 +274,7 @@ final class Pitch extends Scalable<Pitch>
   /// ```
   @override
   Pitch respellByOrdinalDistance(int distance) =>
-      respellByNoteName(.fromOrdinal(note.noteName.ordinal + distance));
+      respellByNoteName(NoteName.fromOrdinal(note.noteName.ordinal + distance));
 
   /// This [Pitch] respelled upwards while keeping the same number of
   /// [semitones].
@@ -385,7 +385,7 @@ final class Pitch extends Scalable<Pitch>
     final ordinalDelta = other.note.noteName.ordinal - note.noteName.ordinal;
     final sizeDelta = ordinalDelta + 7 * (other.octave - octave);
 
-    return .fromSizeAndSemitones(
+    return Interval.fromSizeAndSemitones(
       Size(sizeDelta.abs() + 1),
       difference(other).abs(),
     ).withDescending(sizeDelta.isNegative);
@@ -423,8 +423,8 @@ final class Pitch extends Scalable<Pitch>
   /// ```
   Frequency frequency({
     TuningSystem tuningSystem = const EqualTemperament.edo12(),
-    Celsius temperature = .reference,
-    Celsius referenceTemperature = .reference,
+    Celsius temperature = Celsius.reference,
+    Celsius referenceTemperature = Celsius.reference,
   }) => Frequency(
     tuningSystem.fork.frequency * tuningSystem.ratio(this),
   ).at(temperature, referenceTemperature);
@@ -450,8 +450,8 @@ final class Pitch extends Scalable<Pitch>
   Iterable<ClosestPitch> harmonics({
     bool undertone = false,
     TuningSystem tuningSystem = const EqualTemperament.edo12(),
-    Celsius temperature = .reference,
-    Celsius referenceTemperature = .reference,
+    Celsius temperature = Celsius.reference,
+    Celsius referenceTemperature = Celsius.reference,
   }) =>
       frequency(
             tuningSystem: tuningSystem,
@@ -562,7 +562,7 @@ final class ScientificPitchNotation extends StringNotationSystem<Pitch> {
   @override
   Pitch parseMatch(RegExpMatch match) => Pitch(
     noteNotation.parseMatch(match),
-    octave: .parse(match.namedGroup('octave')!.toAscii()),
+    octave: int.parse(match.namedGroup('octave')!.toAscii()),
   );
 
   @override
@@ -741,8 +741,8 @@ class MusicXmlPitchNotation extends NotationSystem<Pitch, XmlDocument> {
     final octave = pitch.getElement(_octave)?.innerText ?? _required(_octave);
 
     return Pitch(
-      Note(noteNameNotation.parse(step), Accidental(.parse(alter))),
-      octave: .parse(octave),
+      Note(noteNameNotation.parse(step), Accidental(int.parse(alter))),
+      octave: int.parse(octave),
     );
   }
 

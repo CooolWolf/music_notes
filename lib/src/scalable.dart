@@ -16,7 +16,7 @@ abstract class Scalable<T extends Scalable<T>>
 
   /// Predicate to transpose this [Scalable] by ascending chromatic motion.
   static T chromaticMotion<T extends Scalable<T>>(T scalable) =>
-      scalable.transposeBy(.m2).respelledSimple;
+      scalable.transposeBy(Interval.m2).respelledSimple;
 
   /// Enharmonic [Comparator] for [Scalable].
   static int compareEnharmonically<T extends Scalable<T>>(T a, T b) =>
@@ -52,7 +52,7 @@ extension NoteIterable on Iterable<Note> {
   Iterable<Interval> get closestSteps sync* {
     for (var i = 0; i < length - 1; i++) {
       final interval = elementAt(i).interval(elementAt(i + 1));
-      yield interval >= .P5 ? interval + -Interval.m6 : interval;
+      yield interval >= Interval.P5 ? interval + -Interval.m6 : interval;
     }
   }
 

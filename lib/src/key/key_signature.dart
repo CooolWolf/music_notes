@@ -11,6 +11,7 @@ import 'package:music_notes/utils.dart';
 import '../interval/interval.dart';
 import '../note/accidental.dart';
 import '../note/note.dart';
+import '../note/note_name.dart';
 import 'key.dart';
 import 'mode.dart';
 
@@ -34,8 +35,8 @@ final class KeySignature implements Comparable<KeySignature> {
   /// An empty [KeySignature].
   static const empty = KeySignature([]);
 
-  static const _firstCanonicalFlatNote = Note(.b, .flat);
-  static const _firstCanonicalSharpNote = Note(.f, .sharp);
+  static const _firstCanonicalFlatNote = Note(NoteName.b, Accidental.flat);
+  static const _firstCanonicalSharpNote = Note(NoteName.f, Accidental.sharp);
 
   /// Creates a new [KeySignature] from fifths [distance].
   ///
@@ -69,7 +70,7 @@ final class KeySignature implements Comparable<KeySignature> {
   /// KeySignature([.b.flat]).accidental == .flat
   /// KeySignature.empty.accidental == .natural
   /// ```
-  Accidental get accidental => clean._notes.firstOrNull?.accidental ?? .natural;
+  Accidental get accidental => clean._notes.firstOrNull?.accidental ?? Accidental.natural;
 
   /// This [KeySignature] without cancellation [Accidental.natural]s.
   ///
@@ -147,7 +148,7 @@ final class KeySignature implements Comparable<KeySignature> {
         .circleFrom(Note.c)
         .elementAt(distance.abs());
 
-    return UnmodifiableMapView({.major: major, .minor: major.relative});
+    return UnmodifiableMapView({TonalMode.major: major, TonalMode.minor: major.relative});
   }
 
   /// Returns this [KeySignature] incrementing its fifths [distance].
@@ -168,7 +169,7 @@ final class KeySignature implements Comparable<KeySignature> {
     final cachedDistance = this.distance;
     if (cachedDistance == null) return null;
 
-    return .fromDistance(cachedDistance.incrementBy(distance));
+    return KeySignature.fromDistance(cachedDistance.incrementBy(distance));
   }
 
   @override

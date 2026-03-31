@@ -64,8 +64,8 @@ extension type const Frequency._(num hertz) implements num {
   /// ```
   ClosestPitch closestPitch({
     TuningSystem tuningSystem = const EqualTemperament.edo12(),
-    Celsius temperature = .reference,
-    Celsius referenceTemperature = .reference,
+    Celsius temperature = Celsius.reference,
+    Celsius referenceTemperature = Celsius.reference,
   }) {
     final cents = Cent.fromRatio(
       at(temperature, referenceTemperature) / tuningSystem.fork.frequency,
@@ -89,7 +89,7 @@ extension type const Frequency._(num hertz) implements num {
 
     return ClosestPitch(
       isCloserToUpwardsSpelling ? closestPitch.respelledUpwards : closestPitch,
-      cents: .fromRatio(hertz / closestPitchFrequency),
+      cents: Cent.fromRatio(hertz / closestPitchFrequency),
     );
   }
 
@@ -98,7 +98,7 @@ extension type const Frequency._(num hertz) implements num {
   /// See [Change of pitch with change of temperature](https://sengpielaudio.com/calculator-pitchchange.htm).
   ///
   /// ![Effect of a Local Temperature Change in an Organ Pipe](https://sengpielaudio.com/TonhoehenaenderungDurchTemperaturaenderung.gif)
-  Frequency at(Celsius temperature, [Celsius reference = .reference]) =>
+  Frequency at(Celsius temperature, [Celsius reference = Celsius.reference]) =>
       Frequency(hertz * temperature.ratio(reference));
 
   /// The harmonic at [index] from this [Frequency], including negative
@@ -168,7 +168,7 @@ class FrequencySINotation extends StringNotationSystem<Frequency> {
 
   @override
   Frequency parseMatch(RegExpMatch match) =>
-      Frequency(.parse(match.namedGroup('frequency')!));
+      Frequency(double.parse(match.namedGroup('frequency')!));
 
   @override
   String format(Frequency frequency) => '${frequency.hertz} $_hertzUnitSymbol';

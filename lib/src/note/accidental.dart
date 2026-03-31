@@ -245,7 +245,7 @@ final class SymbolAccidentalNotation extends StringNotationSystem<Accidental> {
     // Safely split UTF-16 code units using `runes`.
     final semitones = accidental.runes.fold(
       0,
-      (acc, rune) => acc + _semitonesFromSymbol(.fromCharCode(rune)),
+      (acc, rune) => acc + _semitonesFromSymbol(String.fromCharCode(rune)),
     );
 
     return Accidental(semitones);
@@ -303,7 +303,7 @@ final class EnglishAccidentalNotation extends StringNotationSystem<Accidental> {
   @override
   Accidental parseMatch(RegExpMatch match) {
     final accidental = match.namedGroup('accidental')?.toLowerCase();
-    if (accidental == null || accidental == _natural) return .natural;
+    if (accidental == null || accidental == _natural) return Accidental.natural;
 
     final semitones = switch (accidental.split(' ').first) {
       _double => 2,
@@ -349,7 +349,7 @@ final class GermanAccidentalNotation extends StringNotationSystem<Accidental> {
   @override
   Accidental parseMatch(RegExpMatch match) {
     final accidental = match.namedGroup('accidental');
-    if (accidental == null) return .natural;
+    if (accidental == null) return Accidental.natural;
 
     final semitones = accidental.split(_flatShort).length - 1;
 
@@ -391,7 +391,7 @@ final class RomanceAccidentalNotation extends StringNotationSystem<Accidental> {
   @override
   Accidental parseMatch(RegExpMatch match) {
     final accidental = match.namedGroup('accidental')?.toLowerCase();
-    if (accidental == null || accidental == _natural) return .natural;
+    if (accidental == null || accidental == _natural) return Accidental.natural;
 
     final semitones = switch (accidental.split(' ').first) {
       _double => 2,

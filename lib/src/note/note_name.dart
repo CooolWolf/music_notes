@@ -148,7 +148,7 @@ enum NoteName implements Comparable<NoteName> {
   /// NoteName.a.transposeBySize(-Size.third) == .f
   /// ```
   NoteName transposeBySize(Size size) =>
-      .fromOrdinal(ordinal + size.incrementBy(-1));
+      NoteName.fromOrdinal(ordinal + size.incrementBy(-1));
 
   /// The next ordinal [NoteName].
   ///
@@ -158,7 +158,7 @@ enum NoteName implements Comparable<NoteName> {
   /// NoteName.f.next == .a
   /// NoteName.b.next == .c
   /// ```
-  NoteName get next => transposeBySize(.second);
+  NoteName get next => transposeBySize(Size.second);
 
   /// The previous ordinal [NoteName].
   ///
@@ -202,7 +202,7 @@ final class EnglishNoteNameNotation extends StringNotationSystem<NoteName> {
 
   @override
   NoteName parseMatch(RegExpMatch match) =>
-      .values.byName(match.namedGroup('noteName')!.toLowerCase());
+      NoteName.values.byName(match.namedGroup('noteName')!.toLowerCase());
 
   @override
   String format(NoteName noteName) => noteName.name.toUpperCase();
@@ -231,13 +231,13 @@ final class GermanNoteNameNotation extends StringNotationSystem<NoteName> {
   @override
   NoteName parseMatch(RegExpMatch match) =>
       switch (match.namedGroup('noteName')!.toLowerCase()) {
-        _altB => .b,
-        final name => .values.byName(name),
+        _altB => NoteName.b,
+        final name => NoteName.values.byName(name),
       };
 
   @override
   String format(NoteName noteName) => switch (noteName) {
-    .b => _altB,
+    NoteName.b => _altB,
     NoteName(:final name) => name,
   }.toUpperCase();
 }
@@ -248,13 +248,13 @@ final class RomanceNoteNameNotation extends StringNotationSystem<NoteName> {
   const RomanceNoteNameNotation();
 
   static final _noteNames = <NoteName, String>{
-    .c: 'Do',
-    .d: 'Re',
-    .e: 'Mi',
-    .f: 'Fa',
-    .g: 'Sol',
-    .a: 'La',
-    .b: 'Si',
+    NoteName.c: 'Do',
+    NoteName.d: 'Re',
+    NoteName.e: 'Mi',
+    NoteName.f: 'Fa',
+    NoteName.g: 'Sol',
+    NoteName.a: 'La',
+    NoteName.b: 'Si',
   };
 
   static final _regExp = RegExp(

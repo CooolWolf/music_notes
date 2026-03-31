@@ -56,8 +56,8 @@ class ClosestPitch {
   /// ```
   Frequency frequency({
     TuningSystem tuningSystem = const EqualTemperament.edo12(),
-    Celsius temperature = .reference,
-    Celsius referenceTemperature = .reference,
+    Celsius temperature = Celsius.reference,
+    Celsius referenceTemperature = Celsius.reference,
   }) => Frequency(
     pitch.frequency(
           tuningSystem: tuningSystem,
@@ -155,7 +155,7 @@ class StandardClosestPitchNotation extends StringNotationSystem<ClosestPitch> {
   @override
   ClosestPitch parseMatch(RegExpMatch match) => ClosestPitch(
     pitchNotation.parseMatch(match),
-    cents: Cent(.parse(match.namedGroup('cents')?.toAscii() ?? '0')),
+    cents: Cent(double.parse(match.namedGroup('cents')?.toAscii() ?? '0')),
   );
 
   @override

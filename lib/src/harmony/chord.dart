@@ -46,7 +46,7 @@ class Chord<T extends Scalable<T>>
       // compound intervals (e.g., [Interval.M9]) from simple intervals
       // (e.g., [Interval.M2]) in chords where distance is not explicit
       // (so, [Note] based chords rather than [Pitch] based).
-      .fromIntervalSteps(_items.intervalSteps);
+      ChordPattern.fromIntervalSteps(_items.intervalSteps);
 
   /// The modifier [T]s from the root note.
   ///

@@ -91,23 +91,23 @@ void main() {
 
     group('.hashCode', () {
       test('ignores equal Accidental instances in a Set', () {
-        final collection = <Accidental>{.natural, .flat};
+        final collection = <Accidental>{Accidental.natural, Accidental.flat};
         collection.addAll(collection);
-        expect(collection.toList(), const <Accidental>[.natural, .flat]);
+        expect(collection.toList(), const <Accidental>[Accidental.natural, Accidental.flat]);
       });
     });
 
     group('.compareTo()', () {
       test('sorts Accidentals in a collection', () {
         final orderedSet = SplayTreeSet<Accidental>.of({
-          .doubleSharp,
-          .natural,
-          .flat,
+          Accidental.doubleSharp,
+          Accidental.natural,
+          Accidental.flat,
         });
         expect(orderedSet.toList(), const <Accidental>[
-          .flat,
-          .natural,
-          .doubleSharp,
+          Accidental.flat,
+          Accidental.natural,
+          Accidental.doubleSharp,
         ]);
       });
     });

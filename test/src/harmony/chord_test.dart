@@ -35,7 +35,7 @@ void main() {
           ChordPattern.majorTriad,
         );
         expect(
-          const Chord<Note>([.a, .c, .e, .g]).pattern,
+          const Chord<Note>([Note.a, Note.c, Note.e, Note.g]).pattern,
           ChordPattern.minorTriad.add7(),
         );
         expect(
@@ -45,11 +45,11 @@ void main() {
             Note.e.inOctave(5),
             Note.g.inOctave(5),
           ]).pattern,
-          ChordPattern.augmentedTriad.add7(.major),
+          ChordPattern.augmentedTriad.add7(ImperfectQuality.major),
         );
         expect(
-          const Chord<Note>([.c, .e, .g, .b, .d, .f]).pattern,
-          ChordPattern.majorTriad.add7(.major).add9().add11(),
+          const Chord<Note>([Note.c, Note.e, Note.g, Note.b, Note.d, Note.f]).pattern,
+          ChordPattern.majorTriad.add7(ImperfectQuality.major).add9().add11(),
         );
       });
     });
@@ -57,10 +57,10 @@ void main() {
     group('.modifiers', () {
       test('returns the list of modifiers from the root note', () {
         expect(Note.c.majorTriad.modifiers, const <Interval>[]);
-        expect(Note.d.majorTriad.add6().add9().modifiers, const <Note>[.b, .e]);
+        expect(Note.d.majorTriad.add6().add9().modifiers, const <Note>[Note.b, Note.e]);
         expect(
           Note.e.flat.diminishedTriad.sus2().add7().add13().modifiers,
-          <Note>[.d.flat, .c],
+          <Note>[Note.d.flat, Note.c],
         );
       });
     });
@@ -70,7 +70,7 @@ void main() {
         expect(Note.c.majorTriad.augmented, Note.c.augmentedTriad);
         expect(
           Note.f.majorTriad.add7().add9().augmented,
-          Chord<Note>([.f, .a, .c.sharp, .e.flat, .g]),
+          Chord<Note>([Note.f, Note.a, Note.c.sharp, Note.e.flat, Note.g]),
         );
       });
     });
@@ -80,7 +80,7 @@ void main() {
         expect(Note.g.minorTriad.major, Note.g.majorTriad);
         expect(
           Note.a.flat.minorTriad.add7().add9().major,
-          Chord<Note>([.a.flat, .c, .e.flat, .g.flat, .b.flat]),
+          Chord<Note>([Note.a.flat, Note.c, Note.e.flat, Note.g.flat, Note.b.flat]),
         );
       });
     });
@@ -90,7 +90,7 @@ void main() {
         expect(Note.f.sharp.augmentedTriad.minor, Note.f.sharp.minorTriad);
         expect(
           Note.a.majorTriad.add7().add9().minor,
-          const Chord<Note>([.a, .c, .e, .g, .b]),
+          const Chord<Note>([Note.a, Note.c, Note.e, Note.g, Note.b]),
         );
       });
     });
@@ -100,25 +100,25 @@ void main() {
         expect(Note.g.flat.majorTriad.diminished, Note.g.flat.diminishedTriad);
         expect(
           Note.g.sharp.augmentedTriad.add7().add9().diminished,
-          Chord<Note>([.g.sharp, .b, .d, .f.sharp, .a.sharp]),
+          Chord<Note>([Note.g.sharp, Note.b, Note.d, Note.f.sharp, Note.a.sharp]),
         );
       });
     });
 
     group('.sus2()', () {
       test('turns this Chord into a suspended 2nd Chord', () {
-        expect(Note.c.majorTriad.sus2(), const Chord<Note>([.c, .d, .g]));
+        expect(Note.c.majorTriad.sus2(), const Chord<Note>([Note.c, Note.d, Note.g]));
         expect(
           Note.d.minorTriad.sus4().sus2(),
-          const Chord<Note>([.d, .e, .a]),
+          const Chord<Note>([Note.d, Note.e, Note.a]),
         );
         expect(
           Note.a.majorTriad.sus2().sus2(),
-          const Chord<Note>([.a, .b, .e]),
+          const Chord<Note>([Note.a, Note.b, Note.e]),
         );
         expect(
           Note.f.sharp.minorTriad.add7().sus2(),
-          Chord<Note>([.f.sharp, .g.sharp, .c.sharp, .e]),
+          Chord<Note>([Note.f.sharp, Note.g.sharp, Note.c.sharp, Note.e]),
         );
       });
     });
@@ -127,88 +127,88 @@ void main() {
       test('turns this Chord into a suspended 4th Chord', () {
         expect(
           Note.d.flat.majorTriad.sus4(),
-          Chord<Note>([.d.flat, .g.flat, .a.flat]),
+          Chord<Note>([Note.d.flat, Note.g.flat, Note.a.flat]),
         );
-        expect(Note.f.minorTriad.sus2().sus4(), Chord<Note>([.f, .b.flat, .c]));
+        expect(Note.f.minorTriad.sus2().sus4(), Chord<Note>([Note.f, Note.b.flat, Note.c]));
         expect(
           Note.e.majorTriad.sus4().sus4(),
-          const Chord<Note>([.e, .a, .b]),
+          const Chord<Note>([Note.e, Note.a, Note.b]),
         );
         expect(
           Note.g.minorTriad.add7().sus4(),
-          const Chord<Note>([.g, .c, .d, .f]),
+          const Chord<Note>([Note.g, Note.c, Note.d, Note.f]),
         );
       });
     });
 
     group('.add6()', () {
       test('adds a 6th Interval to this Chord', () {
-        expect(Note.c.majorTriad.add6(), const Chord<Note>([.c, .e, .g, .a]));
+        expect(Note.c.majorTriad.add6(), const Chord<Note>([Note.c, Note.e, Note.g, Note.a]));
         expect(
           Note.e.majorTriad.sus2().add6(),
-          Chord<Note>([.e, .f.sharp, .b, .c.sharp]),
+          Chord<Note>([Note.e, Note.f.sharp, Note.b, Note.c.sharp]),
         );
         expect(
-          Note.f.minorTriad.sus2().add6(.minor),
-          Chord<Note>([.f, .g, .c, .d.flat]),
+          Note.f.minorTriad.sus2().add6(ImperfectQuality.minor),
+          Chord<Note>([Note.f, Note.g, Note.c, Note.d.flat]),
         );
         expect(
-          Note.f.sharp.minorTriad.add6(.minor).add9(),
-          Chord<Note>([.f.sharp, .a, .c.sharp, .d, .g.sharp]),
+          Note.f.sharp.minorTriad.add6(ImperfectQuality.minor).add9(),
+          Chord<Note>([Note.f.sharp, Note.a, Note.c.sharp, Note.d, Note.g.sharp]),
         );
       });
     });
 
     group('.add7()', () {
       test('adds a 7th Interval to this Chord', () {
-        expect(Note.a.majorTriad.add7(), Chord<Note>([.a, .c.sharp, .e, .g]));
+        expect(Note.a.majorTriad.add7(), Chord<Note>([Note.a, Note.c.sharp, Note.e, Note.g]));
         expect(
           Note.a.minorTriad.sus2().add7(),
-          const Chord<Note>([.a, .b, .e, .g]),
+          const Chord<Note>([Note.a, Note.b, Note.e, Note.g]),
         );
         expect(
-          Note.b.majorTriad.sus2().add7(.major),
-          Chord<Note>([.b, .c.sharp, .f.sharp, .a.sharp]),
+          Note.b.majorTriad.sus2().add7(ImperfectQuality.major),
+          Chord<Note>([Note.b, Note.c.sharp, Note.f.sharp, Note.a.sharp]),
         );
         expect(
-          Note.c.minorTriad.add7(.major),
-          Chord<Note>([.c, .e.flat, .g, .b]),
+          Note.c.minorTriad.add7(ImperfectQuality.major),
+          Chord<Note>([Note.c, Note.e.flat, Note.g, Note.b]),
         );
       });
     });
 
     group('.add9()', () {
       test('adds a 9th Interval to this Chord', () {
-        expect(Note.d.majorTriad.add9(), Chord<Note>([.d, .f.sharp, .a, .e]));
+        expect(Note.d.majorTriad.add9(), Chord<Note>([Note.d, Note.f.sharp, Note.a, Note.e]));
         expect(
           Note.d.sharp.minorTriad.sus4().add9(),
-          Chord<Note>([.d.sharp, .g.sharp, .a.sharp, .e.sharp]),
+          Chord<Note>([Note.d.sharp, Note.g.sharp, Note.a.sharp, Note.e.sharp]),
         );
         expect(
-          Note.f.majorTriad.sus2().add9(.minor),
-          Chord<Note>([.f, .g, .c, .g.flat]),
+          Note.f.majorTriad.sus2().add9(ImperfectQuality.minor),
+          Chord<Note>([Note.f, Note.g, Note.c, Note.g.flat]),
         );
         expect(
-          Note.g.flat.minorTriad.add9(.minor),
-          Chord<Note>([.g.flat, .b.flat.flat, .d.flat, .a.flat.flat]),
+          Note.g.flat.minorTriad.add9(ImperfectQuality.minor),
+          Chord<Note>([Note.g.flat, Note.b.flat.flat, Note.d.flat, Note.a.flat.flat]),
         );
       });
     });
 
     group('.add11()', () {
       test('adds an 11th Interval to this Chord', () {
-        expect(Note.g.majorTriad.add11(), const Chord<Note>([.g, .b, .d, .c]));
+        expect(Note.g.majorTriad.add11(), const Chord<Note>([Note.g, Note.b, Note.d, Note.c]));
         expect(
           Note.c.sharp.minorTriad.add7().add9().add11(),
-          Chord<Note>([.c.sharp, .e, .g.sharp, .b, .d.sharp, .f.sharp]),
+          Chord<Note>([Note.c.sharp, Note.e, Note.g.sharp, Note.b, Note.d.sharp, Note.f.sharp]),
         );
         expect(
-          Note.d.majorTriad.sus2().add9(.minor).add11(.diminished),
-          Chord<Note>([.d, .e, .a, .e.flat, .g.flat]),
+          Note.d.majorTriad.sus2().add9(ImperfectQuality.minor).add11(PerfectQuality.diminished),
+          Chord<Note>([Note.d, Note.e, Note.a, Note.e.flat, Note.g.flat]),
         );
         expect(
-          Note.c.flat.minorTriad.add11(.augmented),
-          Chord<Note>([.c.flat, .e.flat.flat, .g.flat, .f]),
+          Note.c.flat.minorTriad.add11(PerfectQuality.augmented),
+          Chord<Note>([Note.c.flat, Note.e.flat.flat, Note.g.flat, Note.f]),
         );
       });
     });
@@ -217,23 +217,23 @@ void main() {
       test('adds an 13th Interval to this Chord', () {
         expect(
           Note.a.sharp.diminishedTriad.add13(),
-          Chord<Note>([.a.sharp, .c.sharp, .e, .f.sharp.sharp]),
+          Chord<Note>([Note.a.sharp, Note.c.sharp, Note.e, Note.f.sharp.sharp]),
         );
         expect(
           Note.g.minorTriad.add7().add9().add11().add13(),
-          Chord<Note>([.g, .b.flat, .d, .f, .a, .c, .e]),
+          Chord<Note>([Note.g, Note.b.flat, Note.d, Note.f, Note.a, Note.c, Note.e]),
         );
         expect(
           Note.a.flat.majorTriad
-              .add9(.minor)
-              .add11(.augmented)
+              .add9(ImperfectQuality.minor)
+              .add11(PerfectQuality.augmented)
               .sus2()
-              .add13(.minor),
-          Chord<Note>([.a.flat, .b.flat, .e.flat, .b.flat.flat, .d, .f.flat]),
+              .add13(ImperfectQuality.minor),
+          Chord<Note>([Note.a.flat, Note.b.flat, Note.e.flat, Note.b.flat.flat, Note.d, Note.f.flat]),
         );
         expect(
-          Note.c.flat.minorTriad.add13(.minor),
-          Chord<Note>([.c.flat, .e.flat.flat, .g.flat, .a.flat.flat]),
+          Note.c.flat.minorTriad.add13(ImperfectQuality.minor),
+          Chord<Note>([Note.c.flat, Note.e.flat.flat, Note.g.flat, Note.a.flat.flat]),
         );
       });
     });
@@ -241,20 +241,20 @@ void main() {
     group('.add()', () {
       test('adds an Interval to this Chord', () {
         expect(
-          Note.c.majorTriad.add(.P4, replaceSizes: const {.third}),
-          const Chord<Note>([.c, .f, .g]),
+          Note.c.majorTriad.add(Interval.P4, replaceSizes: const {Size.third}),
+          const Chord<Note>([Note.c, Note.f, Note.g]),
         );
-        expect(Note.c.majorTriad.add(.M7), const Chord<Note>([.c, .e, .g, .b]));
+        expect(Note.c.majorTriad.add(Interval.M7), const Chord<Note>([Note.c, Note.e, Note.g, Note.b]));
       });
 
       test('ignores any previous Interval size in this ChordPattern', () {
         expect(
-          Chord<Note>([.e, .g.sharp, .b, .d.sharp]).add(.M7),
-          Chord<Note>([.e, .g.sharp, .b, .d.sharp]),
+          Chord<Note>([Note.e, Note.g.sharp, Note.b, Note.d.sharp]).add(Interval.M7),
+          Chord<Note>([Note.e, Note.g.sharp, Note.b, Note.d.sharp]),
         );
         expect(
-          const Chord<Note>([.f, .a, .c, .e]).add(.m7),
-          Chord<Note>([.f, .a, .c, .e.flat]),
+          const Chord<Note>([Note.f, Note.a, Note.c, Note.e]).add(Interval.m7),
+          Chord<Note>([Note.f, Note.a, Note.c, Note.e.flat]),
         );
       });
     });
@@ -262,20 +262,20 @@ void main() {
     group('.transposeBy()', () {
       test('transposes this Chord by Interval', () {
         expect(
-          ChordPattern.majorTriad.add9(.minor).on(Note.c).transposeBy(.M2),
-          Chord<Note>([.d, .f.sharp, .a, .e.flat]),
+          ChordPattern.majorTriad.add9(ImperfectQuality.minor).on(Note.c).transposeBy(Interval.M2),
+          Chord<Note>([Note.d, Note.f.sharp, Note.a, Note.e.flat]),
         );
         expect(
-          ChordPattern.minorTriad.add7(.major).on(Note.e.flat).transposeBy(.m3),
-          Chord<Note>([.g.flat, .b.flat.flat, .d.flat, .f]),
+          ChordPattern.minorTriad.add7(ImperfectQuality.major).on(Note.e.flat).transposeBy(Interval.m3),
+          Chord<Note>([Note.g.flat, Note.b.flat.flat, Note.d.flat, Note.f]),
         );
 
         expect(
           ChordPattern.augmentedTriad
-              .add7(.major)
+              .add7(ImperfectQuality.major)
               .add9()
               .on(Note.g.inOctave(3))
-              .transposeBy(.A4),
+              .transposeBy(Interval.A4),
           Chord([
             Note.c.sharp.inOctave(4),
             Note.e.sharp.inOctave(4),
@@ -286,10 +286,10 @@ void main() {
         );
         expect(
           ChordPattern.augmentedTriad
-              .add7(.major)
+              .add7(ImperfectQuality.major)
               .add9()
               .on(Note.g.flat.inOctave(3))
-              .transposeBy(.A4),
+              .transposeBy(Interval.A4),
           Chord([
             Note.c.inOctave(4),
             Note.e.inOctave(4),
@@ -301,9 +301,9 @@ void main() {
         expect(
           ChordPattern.augmentedTriad
               .add7()
-              .add9(.minor)
+              .add9(ImperfectQuality.minor)
               .on(Note.g.sharp.inOctave(3))
-              .transposeBy(.A4),
+              .transposeBy(Interval.A4),
           Chord([
             Note.c.sharp.sharp.inOctave(4),
             Note.e.sharp.sharp.inOctave(4),
@@ -314,10 +314,10 @@ void main() {
         );
         expect(
           ChordPattern.augmentedTriad
-              .add7(.major)
+              .add7(ImperfectQuality.major)
               .add9()
               .on(Note.g.inOctave(3))
-              .transposeBy(.d5),
+              .transposeBy(Interval.d5),
           Chord([
             Note.d.flat.inOctave(4),
             Note.f.inOctave(4),
@@ -341,7 +341,7 @@ void main() {
 
       test('returns the string representation of this Chord', () {
         expect(ChordPattern.majorTriad.on(Note.d).toString(), 'D');
-        expect(Chord<Note>([.g.sharp, .b, .d.sharp]).toString(), 'G♯-');
+        expect(Chord<Note>([Note.g.sharp, Note.b, Note.d.sharp]).toString(), 'G♯-');
         expect(
           ChordPattern.augmentedTriad.add7().on(Note.c.inOctave(3)).toString(),
           'C3+7',
@@ -352,13 +352,13 @@ void main() {
     group('.hashCode', () {
       test('ignores equal Chord instances in a Set', () {
         final collection = {
-          const Chord<Note>([.c, .e, .g]),
+          const Chord<Note>([Note.c, Note.e, Note.g]),
           ChordPattern.minorTriad.on(Note.g),
           ChordPattern.augmentedTriad.on(Note.d),
         };
         collection.addAll(collection);
         expect(collection.toList(), [
-          const Chord<Note>([.c, .e, .g]),
+          const Chord<Note>([Note.c, Note.e, Note.g]),
           ChordPattern.minorTriad.on(Note.g),
           ChordPattern.augmentedTriad.on(Note.d),
         ]);

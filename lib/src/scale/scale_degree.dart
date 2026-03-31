@@ -44,7 +44,7 @@ class ScaleDegree implements Comparable<ScaleDegree> {
   /// The neapolitan sixth [ScaleDegree].
   static const neapolitanSixth = ScaleDegree(
     2,
-    quality: .major,
+    quality: ImperfectQuality.major,
     inversion: 1,
     semitonesDelta: -1,
   );
@@ -133,7 +133,7 @@ class ScaleDegree implements Comparable<ScaleDegree> {
   /// ```dart
   /// ScaleDegree.ii.major == const ScaleDegree(2, quality: .major)
   /// ```
-  ScaleDegree get major => copyWith(quality: .major);
+  ScaleDegree get major => copyWith(quality: ImperfectQuality.major);
 
   /// This [ScaleDegree] as [ImperfectQuality.minor].
   ///
@@ -141,7 +141,7 @@ class ScaleDegree implements Comparable<ScaleDegree> {
   /// ```dart
   /// ScaleDegree.v.minor == const ScaleDegree(5, quality: .minor)
   /// ```
-  ScaleDegree get minor => copyWith(quality: .minor);
+  ScaleDegree get minor => copyWith(quality: ImperfectQuality.minor);
 
   /// Creates a new [ScaleDegree] from this one by updating individual
   /// properties.
@@ -252,7 +252,7 @@ final class StandardScaleDegreeNotation
     return ScaleDegree(
       ScaleDegree._romanNumerals.indexOf(numeral.toLowerCase()) + 1,
       inversion: _inversions.indexOf(match.namedGroup('inversion') ?? '') + 1,
-      quality: numeral.isUpperCase ? .major : .minor,
+      quality: numeral.isUpperCase ? ImperfectQuality.major : ImperfectQuality.minor,
       semitonesDelta: accidental.semitones,
     );
   }

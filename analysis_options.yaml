@@ -28,4 +28,3 @@ analyzer:
     # Style decisions
     always_use_package_imports: ignore
     sort_constructors_first: ignore
-    specify_nonobvious_property_types: ignore
